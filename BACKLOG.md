@@ -10,6 +10,16 @@ Tasks agreed with Serhii to do later. Newest first.
 - DM seeds: 235 warm-up inboxes (`trunk-rocky` replies) tagged `status:seed` + Email DND.
 - AFM `AFM | Hygiene - Bounce suppression (2 strikes)`: same logic as DM.
 
+## 1 Dec 2026 - done
+
+- Rerun campaigns (AFM #5 rerun, DM All #4 rerun) were sending old template copies. Fixed in place, mid-send (~10k remaining sends): AFM - trigger link on all calendar links, BCC on mailto:alex@, Instagram/LinkedIn removed, greeting fallback, UTM `2026-12-afm-01-rerun`; DM - credential "Former Head of AI Fortune 100 companies", BCC on mailto:hi@, greeting fallback, UTM `2026-12-dm-all-01-rerun`.
+- Left-company auto-replies -> `status:left-company` + Email DND (AFM + DM workflows).
+- Out-of-office -> `status:ooo` for 14 days; maternity/parental/sabbatical -> `status:ooo-long` for 90 days (AFM + DM). No DND.
+- Reply filters extended (Thanksgiving closure, "responses may be delayed", French left-company). GHL phrase match is word-based: "autres horizons" does not match "dautres horizons".
+- AFM book-click workflow now creates the opportunity in **New Lead** ("clicked to book (unverified)"), not Hot Lead; 314 click-created Hot Leads moved to New Lead. Hot Lead now = replies + manual.
+- DM drafted: AI Email CTA Tracking, Click on the trigger link, vsl campaign sent, Manual Workflow Removal (0 runs/30 days), warm lead / hot lead score labels (open-based).
+- AFM round-2 test (16,129 sends, human booking clicks >= 2 min after send): B1 control 0.25%, D plain letter 0.15%, B2 new subject 0.13%; 0 human replies. B1 format is the AFM default.
+
 ## Still open from the audit
 
 - DM: Customer replied → pipeline + task (copy of the AFM workflow; owner to confirm).
