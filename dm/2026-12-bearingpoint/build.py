@@ -23,6 +23,13 @@ BP_MAIL = "ce-danilo.mcgarry@bearingpoint.com"
 MAILTO = (f"mailto:{BP_MAIL}?bcc=danilo@mail.aifirstmaker.com"
           "&amp;subject=Making%20AI%20pay%20-%20BearingPoint%20and%20Danilo%20McGarry")
 
+# D: the email opens pre-filled, so the reader only adds one line and presses send.
+MAILTO_D = (f"mailto:{BP_MAIL}?bcc=danilo@mail.aifirstmaker.com"
+            "&amp;subject=Exploring%20AI%20value%20with%20BearingPoint"
+            "&amp;body=Hi%20Danilo%2C%0D%0A%0D%0AI%27d%20like%20to%20explore%20how%20BearingPoint%20and%20you%20could%20help"
+            "%20our%20organisation%20get%20more%20value%20from%20AI.%0D%0A%0D%0AOur%20main%20priority%20right%20now%3A%20"
+            "%0D%0A%0D%0ABest%20regards%2C%0D%0A")
+
 SUBJECT = "A new partnership. A bigger mission. Let's make AI pay."
 PREVIEW = "Why I've partnered with BearingPoint and what this means for your business."
 
@@ -123,15 +130,15 @@ def image(content, caption=True, pad="0 0 24px"):
             f'</td></tr></table>')
 
 
-def ctas(v):
+def ctas(v, label="Email Danilo at BearingPoint", mailto=MAILTO, note="Or simply reply to this email."):
     primary = (
         f'<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" '
-        f'href="{MAILTO}" style="height:54px;v-text-anchor:middle;width:520px;" arcsize="6%" stroke="f" fillcolor="{DEEP}">'
+        f'href="{mailto}" style="height:54px;v-text-anchor:middle;width:520px;" arcsize="6%" stroke="f" fillcolor="{DEEP}">'
         f'<w:anchorlock/><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;">'
-        f'Email Danilo at BearingPoint</center></v:roundrect><![endif]-->'
-        f'<!--[if !mso]><!--><a href="{MAILTO}" style="display:block;padding:16px 20px;background-color:{DEEP};'
+        f'{label}</center></v:roundrect><![endif]-->'
+        f'<!--[if !mso]><!--><a href="{mailto}" style="display:block;padding:16px 20px;background-color:{DEEP};'
         f'border-radius:3px;font-family:{FONT};font-size:17px;line-height:22px;font-weight:bold;color:#ffffff;'
-        f'text-align:center;text-decoration:none;">Email Danilo at BearingPoint</a><!--<![endif]-->')
+        f'text-align:center;text-decoration:none;">{label}</a><!--<![endif]-->')
     secondary = (
         f'<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" '
         f'href="{press(v + "-button")}" style="height:52px;v-text-anchor:middle;width:520px;" arcsize="6%" '
@@ -146,11 +153,11 @@ def ctas(v):
             f'style="width:100%;border-collapse:separate;margin:4px 0 0;"><tr><td style="padding:0 0 12px;">{primary}'
             f'</td></tr><tr><td style="padding:0;">{secondary}</td></tr></table>'
             f'<p style="margin:14px 0 0;font-family:{FONT};font-size:14px;line-height:21px;color:{TAUPE};'
-            f'text-align:center;">Or simply reply to this email.</p>')
+            f'text-align:center;">{note}</p>')
 
 
-def contact_line():
-    return p(f'Get in touch with me: <a href="{MAILTO}" style="color:{DEEP};text-decoration:underline;'
+def contact_line(mailto=MAILTO):
+    return p(f'Get in touch with me: <a href="{mailto}" style="color:{DEEP};text-decoration:underline;'
              f'font-weight:bold;white-space:nowrap;">{BP_MAIL}</a>')
 
 
@@ -175,17 +182,18 @@ def header():
             f'</tr></table></td></tr>')
 
 
-def footer():
+def footer(terms=True):
+    t = (f'&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="https://danilomcgarry.com/terms" target="_blank" '
+         f'style="color:{MAROON};text-decoration:underline;">Terms &amp; Privacy</a>') if terms else ""
     return (f'<tr><td class="pad" style="padding:26px 40px 34px;font-family:{FONT};font-size:12px;line-height:19px;'
             f'color:{TAUPE};">'
             f'<p style="margin:0 0 8px;">Advertisement from Danilo McGarry, sent on behalf of Illimitato Limited. '
             f'Unit 182, 54 Bloomfield Avenue, Belfast, Northern Ireland, BT5 5AD, United Kingdom.</p>'
             f'<p style="margin:0;"><a href="{{{{email.unsubscribe_link}}}}" style="color:{MAROON};text-decoration:underline;">'
-            f'Unsubscribe</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="https://danilomcgarry.com/terms" target="_blank" '
-            f'style="color:{MAROON};text-decoration:underline;">Terms &amp; Privacy</a></p></td></tr>')
+            f'Unsubscribe</a>{t}</p></td></tr>')
 
 
-def page(title_comment, body):
+def page(title_comment, body, bg=BG, terms=True):
     pre_pad = "&#847;&zwnj;&nbsp;" * 40
     return f"""<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -205,9 +213,9 @@ a[x-apple-data-detectors]{{color:inherit !important;text-decoration:none !import
 @media screen and (max-width:620px){{.pad{{padding-left:22px !important;padding-right:22px !important;}}.hide-sm{{display:none !important;}}h1{{font-size:29px !important;line-height:35px !important;}}}}
 </style>
 </head>
-<body style="margin:0;padding:0;width:100%;background-color:{BG};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
-<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:{BG};mso-hide:all;">{PREVIEW}{pre_pad}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{BG}" style="width:100%;background-color:{BG};border-collapse:collapse;">
+<body style="margin:0;padding:0;width:100%;background-color:{bg};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:{bg};mso-hide:all;">{PREVIEW}{pre_pad}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{bg}" style="width:100%;background-color:{bg};border-collapse:collapse;">
 <tr><td align="center" style="padding:24px 10px;">
 <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:collapse;">
@@ -215,7 +223,7 @@ a[x-apple-data-detectors]{{color:inherit !important;text-decoration:none !import
 <tr><td class="pad" bgcolor="#ffffff" style="padding:6px 40px 36px;background-color:#ffffff;">
 {body}
 </td></tr>
-{footer()}
+{footer(terms)}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
@@ -266,10 +274,36 @@ def variant_c():
     return page("BearingPoint announcement / C - brief (priority cards, image next to the CTAs)", body)
 
 
+def variant_d():
+    """D - optimised for clicks and inbox placement (one letter, not part of the A/B/C split).
+
+    Inbox: opens like a personal letter (greeting first, no big headline or image above the text),
+    white canvas, one external link domain besides the unsubscribe (bearingpoint.com), and a P.S.
+    that invites a one-word reply - replies are the strongest signal for Gmail's Primary tab.
+    Clicks: a contextual link to the announcement in the second paragraph (first screen on mobile),
+    the image right after the announcement instead of at the end, buttons unchanged (doc order).
+    """
+    link = (f'<a href="{press("d-intro")}" target="_blank" style="color:{DEEP};text-decoration:underline;">'
+            f'strategic partnership with BearingPoint</a>')
+    announce = f"<strong>Today, I&rsquo;m officially announcing my {link} as their Global Ambassador.</strong>"
+    ps = p('<strong>P.S.</strong> Which of the three priorities matters most to your business in 2027? '
+           'Just reply with 1, 2 or 3.', "margin:26px 0 0;")
+    body = ('<div style="height:20px;line-height:20px;">&nbsp;</div>' + GREETING + p(P_OPEN[0]) + p(announce)
+            + image("d-image", caption=False, pad="4px 0 26px") + "".join(p(x) for x in P_OPEN[2:])
+            + P_DIFFERENT + why_block() + h2("Our three priorities for 2027") + priorities_list() + means_block()
+            + h2("Join us") + p(P_JOIN) + contact_line(MAILTO_D)
+            + ctas("d", label="Start a conversation with me &rarr;", mailto=MAILTO_D,
+                   note="Takes 30 seconds: the email is pre-written. Or simply reply to this one.") + '<div style="height:26px;line-height:26px;">&nbsp;</div>'
+            + close_block() + ps)
+    return page("BearingPoint announcement / D - optimised (letter-first, early link, reply P.S.)", body,
+                bg="#ffffff", terms=False)
+
+
 if __name__ == "__main__":
     for name, fn in (("variant-a-announcement-first.html", variant_a),
                      ("variant-b-letter-first.html", variant_b),
-                     ("variant-c-brief.html", variant_c)):
+                     ("variant-c-brief.html", variant_c),
+                     ("variant-d-optimised.html", variant_d)):
         html = fn()
         (OUT / name).write_text(html)
         print(name, len(html.encode()), "bytes")
