@@ -10,6 +10,14 @@ Tasks agreed with Serhii to do later. Newest first.
 - DM seeds: 235 warm-up inboxes (`trunk-rocky` replies) tagged `status:seed` + Email DND.
 - AFM `AFM | Hygiene - Bounce suppression (2 strikes)`: same logic as DM.
 
+## 2 Dec 2026 - done
+
+- DM BearingPoint campaign launched (workflow `DM | BearingPoint partnership Dec 2026 - A/B/C/D`, 25% each, Drip 10/min): 8,083 contacts enrolled (target was 7,000; extra came from a UI bulk add of active readers). First 100 were the oldest cold leads: 15 of them blocked by GHL as invalid addresses, so cold leads (`cold leads 1-1000`) and `possibly_deliverable` are excluded from later batches.
+- DM tags `hot lead` (28,924 contacts) and `warm lead` (41,299) deleted from the location (open-based, misleading). Nothing published used them.
+- AFM sender changed to Danilo McGarry `danilo@mail.afmcreatorstudio.com` on the six current templates (R2 B1/B2/D, Email 03 A/B/C). Next AFM campaign workflow: use the same address on every email step.
+- Live scorecard: https://claude.ai/artifact/LmM55KigHjzzAqZMGSvWSr (DM BearingPoint by variant, pipelines, AFM latest campaign; loads from GHL on open).
+- Still manual: connect hi@ (DM, Danilo's user) and alex@ (AFM, Alex's user) mailboxes in GHL - Settings > Profile > Integrations (Google / Microsoft), per user. No API for it.
+
 ## 1 Dec 2026 - done
 
 - Rerun campaigns (AFM #5 rerun, DM All #4 rerun) were sending old template copies. Fixed in place, mid-send (~10k remaining sends): AFM - trigger link on all calendar links, BCC on mailto:alex@, Instagram/LinkedIn removed, greeting fallback, UTM `2026-12-afm-01-rerun`; DM - credential "Former Head of AI Fortune 100 companies", BCC on mailto:hi@, greeting fallback, UTM `2026-12-dm-all-01-rerun`.
