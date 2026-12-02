@@ -3,7 +3,7 @@
 Copy is Danilo's text from "BearingPoint_Partnership_Newsletter.pdf", verbatim.
 Only the layout and the position of the announcement image differ:
   A - announcement-first: image directly under the header (the doc's "main visual")
-  B - letter-first: text opens, image mid-email after "BearingPoint is different."
+  B - plain letter: no bar, no image, no buttons; text links only
   C - brief: text-only body, priorities as cards, image next to the CTAs in "Join us"
 
 Brand: BearingPoint palette from bearingpoint.com (red #FF3D47, deep red #D52B1E,
@@ -171,15 +171,28 @@ def signature():
             f'color:{TAUPE};">Global BearingPoint Ambassador</p></td></tr></table>')
 
 
+LOGO = "https://files.leadconnectorhq.com/file/6afab85077a01e46221fed8c/aimcgarry-logo-small-png-yyv9edw34auzpq3l-1.png"
+
+
 def header():
-    return (f'<tr><td style="padding:0;border-top:4px solid {RED};" bgcolor="#ffffff">'
+    """DM brand bar (same as the other DM campaigns): face, name with caption, AI McGarry logo."""
+    return (f'<tr><td class="pad brand" style="padding:8px 40px 20px;">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
-            f'style="width:100%;border-collapse:collapse;"><tr>'
-            f'<td class="pad" valign="middle" style="padding:20px 40px 18px;font-family:{FONT};font-size:18px;'
-            f'line-height:22px;font-weight:bold;color:#000000;">Danilo McGarry</td>'
-            f'<td class="pad hide-sm" align="right" valign="middle" style="padding:20px 40px 18px;font-family:{FONT};'
-            f'font-size:13px;line-height:18px;color:{TAUPE};">Global BearingPoint Ambassador</td>'
-            f'</tr></table></td></tr>')
+            f'style="width:100%;table-layout:fixed;border-collapse:collapse;"><tr>'
+            f'<td class="brand-portrait-cell" width="58" valign="middle" style="width:58px;padding-right:10px;">'
+            f'<img src="{PHOTO}" width="48" height="60" alt="Danilo McGarry" style="display:block;width:48px;height:60px;'
+            f'border:0;border-radius:8px;" /></td>'
+            f'<td valign="middle" style="font-family:{FONT};">'
+            f'<p class="brand-name" style="margin:0 0 2px;font-size:19px;line-height:23px;font-weight:bold;color:#000000;">'
+            f'Danilo McGarry</p>'
+            f'<p class="brand-cap" style="margin:0;font-size:13px;line-height:18px;color:{TAUPE};">'
+            f'Global BearingPoint Ambassador</p></td>'
+            f'<td class="brand-logo-cell" width="32%" align="right" valign="middle" style="width:32%;padding-left:14px;">'
+            f'<!--[if mso]><span style="color:#000000;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;">'
+            f'AI McGarry</span><![endif]-->'
+            f'<!--[if !mso]><!--><img class="brand-logo" src="{LOGO}" width="165" height="44" alt="AI McGarry" '
+            f'style="display:block;width:165px;max-width:100%;height:auto;border:0;color:#000000;font:12px Arial,sans-serif;" />'
+            f'<!--<![endif]--></td></tr></table></td></tr>')
 
 
 def footer(terms=True):
@@ -210,7 +223,8 @@ def page(title_comment, body, bg=BG, terms=True):
 <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/></o:OfficeDocumentSettings></xml></noscript><![endif]-->
 <style type="text/css">
 a[x-apple-data-detectors]{{color:inherit !important;text-decoration:none !important;}}
-@media screen and (max-width:620px){{.pad{{padding-left:22px !important;padding-right:22px !important;}}.hide-sm{{display:none !important;}}h1{{font-size:29px !important;line-height:35px !important;}}}}
+@media screen and (max-width:620px){{.pad{{padding-left:22px !important;padding-right:22px !important;}}.hide-sm{{display:none !important;}}h1{{font-size:29px !important;line-height:35px !important;}}.brand{{padding-top:4px !important;padding-bottom:16px !important;}}}}
+@media only screen and (max-width:480px){{.brand-portrait-cell{{width:50px !important;}}.brand-portrait-cell img{{width:40px !important;height:auto !important;}}.brand-name{{font-size:17px !important;line-height:21px !important;}}.brand-cap{{font-size:12px !important;line-height:16px !important;}}.brand-logo-cell{{width:120px !important;padding-left:8px !important;}}.brand-logo{{width:120px !important;height:auto !important;}}}}
 </style>
 </head>
 <body style="margin:0;padding:0;width:100%;background-color:{bg};-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
@@ -220,7 +234,7 @@ a[x-apple-data-detectors]{{color:inherit !important;text-decoration:none !import
 <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:collapse;">
 {header()}
-<tr><td class="pad" bgcolor="#ffffff" style="padding:6px 40px 36px;background-color:#ffffff;">
+<tr><td class="pad" bgcolor="#ffffff" style="padding:6px 40px 36px;background-color:#ffffff;border-top:4px solid {RED};">
 {body}
 </td></tr>
 {footer(terms)}
@@ -257,13 +271,57 @@ def variant_a():
     return page("BearingPoint announcement / A - announcement-first (image under header)", body)
 
 
+PLAIN = "font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#222222;"
+
+
+def pp(text, extra=""):
+    return f'<p style="margin:0 0 15px;{PLAIN}{extra}">{text}</p>'
+
+
+def plink(href, text, blank=True):
+    t = ' target="_blank"' if blank else ""
+    return f'<a href="{href}"{t} style="color:#1155CC;text-decoration:underline;">{text}</a>'
+
+
 def variant_b():
-    body = ('<div style="height:26px;line-height:26px;">&nbsp;</div>' + body_common_head() + P_DIFFERENT
-            + image("b-image", caption=True, pad="2px 0 26px") + why_block()
-            + h2("Our three priorities for 2027") + priorities_list() + means_block()
-            + h2("Join us") + p(P_JOIN) + contact_line() + ctas("b") + '<div style="height:26px;line-height:26px;">&nbsp;</div>'
-            + close_block())
-    return page("BearingPoint announcement / B - letter-first (image mid-email)", body)
+    """B - plain letter: looks like a personal email typed in Gmail. No bar, no image, no buttons.
+
+    Same words as the other variants; the press release and the email CTA are plain text links.
+    """
+    announce = ("Today, I&rsquo;m officially announcing my strategic partnership with BearingPoint as their "
+                "Global Ambassador.")
+    prio = "".join(pp(f"{i}. <b>{t}</b> {d}", "margin:0 0 8px;") for i, (t, d) in enumerate(PRIORITIES, 1))
+    body = (pp('Hi{{#if contact.first_name}} <span style="text-transform:capitalize;">{{contact.first_name}}</span>{{/if}},')
+            + pp(P_OPEN[0]) + pp(announce) + "".join(pp(x) for x in P_OPEN[2:])
+            + pp("<b>BearingPoint is different.</b>") + "".join(pp(x) for x in P_WHY)
+            + pp("Our three priorities for 2027:", "margin:0 0 8px;") + prio + '<div style="height:7px;line-height:7px;">&nbsp;</div>'
+            + "".join(pp(x) for x in P_MEANS) + pp(P_JOIN)
+            + pp("Get in touch with me: " + plink(MAILTO, BP_MAIL, blank=False))
+            + pp("The official announcement is here: " + plink(press("b-text"), "BearingPoint partners with Danilo McGarry"))
+            + pp("Or simply reply to this email.")
+            + "".join(pp(x.replace("<strong>", "").replace("</strong>", "")) for x in P_CLOSE)
+            + pp("Danilo McGarry<br />Global BearingPoint Ambassador", "margin:0 0 28px;")
+            + f'<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:17px;color:#888888;">'
+              f'Advertisement from Danilo McGarry, sent on behalf of Illimitato Limited. Unit 182, 54 Bloomfield Avenue, '
+              f'Belfast, Northern Ireland, BT5 5AD, United Kingdom. '
+              f'<a href="{{{{email.unsubscribe_link}}}}" style="color:#888888;text-decoration:underline;">Unsubscribe</a></p>')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="x-apple-disable-message-reformatting" />
+<title>{SUBJECT}</title>
+<!-- BearingPoint announcement / B - plain letter (no bar, no image, text links) -->
+</head>
+<body style="margin:0;padding:0;background-color:#ffffff;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#ffffff;mso-hide:all;">{PREVIEW}{"&#847;&zwnj;&nbsp;" * 40}</div>
+<div style="max-width:600px;padding:16px;">
+{body}
+</div>
+</body>
+</html>
+"""
 
 
 def variant_c():
@@ -301,7 +359,7 @@ def variant_d():
 
 if __name__ == "__main__":
     for name, fn in (("variant-a-announcement-first.html", variant_a),
-                     ("variant-b-letter-first.html", variant_b),
+                     ("variant-b-plain.html", variant_b),
                      ("variant-c-brief.html", variant_c),
                      ("variant-d-optimised.html", variant_d)):
         html = fn()
