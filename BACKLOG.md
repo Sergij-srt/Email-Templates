@@ -10,6 +10,23 @@ Tasks agreed with Serhii to do later. Newest first.
 - DM seeds: 235 warm-up inboxes (`trunk-rocky` replies) tagged `status:seed` + Email DND.
 - AFM `AFM | Hygiene - Bounce suppression (2 strikes)`: same logic as DM.
 
+## Audit status (12-point checklist), 3 Dec 2026
+
+1. Exclude bounced + email DND - done (2-strike bounce suppression, guards in every campaign).
+2. AFM bounce suppression workflow - done.
+3. Seeds + role addresses suppressed - done.
+4. Replies into GHL - done via BCC; hi@ (DM) / alex@ (AFM) inbox connection still manual in GHL (Settings > Profile > Integrations).
+5. GHL calendars - open: AFM "Schedule an Appointment" is active but has no team member and no meeting location; waiting on Danilo's developer. DM stays reply-first.
+6. Customer replied workflow - done in DM and AFM. Certified Renewables has none yet.
+7. 90-day non-openers cut-off - open: engagement tag in place; rule not applied (BearingPoint went to all readers at Danilo's request).
+8. SPF/DKIM/DMARC - SPF ok on all three. DMARC: DM p=none without rua (add rua), AFM p=none with rua (move to quarantine after 2 clean weeks), CR p=quarantine. DNS changes are registrar-side.
+9. Scoring on replies/bookings - done; open-based hot/warm tags deleted 2 Dec.
+10. One UTM + tag scheme - done for new campaigns; legacy tag clean-up partly done (hot/warm removed).
+11. Fixed links + test send before each campaign - links fixed; test-send step still manual.
+12. Reporting - done: live scorecard https://claude.ai/artifact/LmM55KigHjzzAqZMGSvWSr (replies, bounces, opportunities); monthly summary still to write.
+
+- BearingPoint tracked CTA page ready: `dm/2026-12-bearingpoint/cta-page-email-danilo-bearingpoint.html` (GHL blocks mailto: as trigger-link/redirect target and HTML uploads, so it must be pasted into a funnel step /email-danilo-bearingpoint). Then switch template D's email CTA to that URL.
+
 ## 3 Dec 2026 - done
 
 - Results (GHL stats): DM BearingPoint 5,843 sent, open 54.2%, click 1.31%, bounce 0.65%, 0 complaints, 1 unsub; by variant clicks D 1.78% > A 1.37% > C 1.25% > B plain 0.83%. AFM #5 rerun 18,993 sent, open 56.8%, click 31.5% (scanner/booking-trigger inflated), bounce 0.3%. CR Cold Outreach #2 45,987 sent, open 14.6%, click 1.08%, bounce 0.6%, 11 replies.
