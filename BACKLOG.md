@@ -10,6 +10,13 @@ Tasks agreed with Serhii to do later. Newest first.
 - DM seeds: 235 warm-up inboxes (`trunk-rocky` replies) tagged `status:seed` + Email DND.
 - AFM `AFM | Hygiene - Bounce suppression (2 strikes)`: same logic as DM.
 
+## 3 Dec 2026 - done
+
+- Results (GHL stats): DM BearingPoint 5,843 sent, open 54.2%, click 1.31%, bounce 0.65%, 0 complaints, 1 unsub; by variant clicks D 1.78% > A 1.37% > C 1.25% > B plain 0.83%. AFM #5 rerun 18,993 sent, open 56.8%, click 31.5% (scanner/booking-trigger inflated), bounce 0.3%. CR Cold Outreach #2 45,987 sent, open 14.6%, click 1.08%, bounce 0.6%, 11 replies.
+- DM: native Email Campaign `DM | BearingPoint partnership Dec 2026 - D (remaining list, batched)` scheduled from 3 Dec 11:45 London: everyone without the BearingPoint tag and without suppression/cold/possibly_deliverable tags (estimate 36,349 before DND), 400 every 30 min, 08:00-17:00 Mon-Fri.
+- CR: Codex workflow `Historia Email 02 - Solar & Battery A/B/C` reviewed (Ofgem Jan 2027 cap figures checked: GBP 1,723 -> 2,166) and published; 300-contact pilot resumed. Remaining 65,346 eligible need a UI bulk 'Add to workflow' (API has no filter-based enrolment).
+- Native Email Campaigns accept tag-exclusion audiences (custom_segment) and batch sending: use them for big single-version sends instead of tagging contacts one page at a time.
+
 ## 2 Dec 2026 - done
 
 - DM BearingPoint campaign launched (workflow `DM | BearingPoint partnership Dec 2026 - A/B/C/D`, 25% each, Drip 10/min): 8,083 contacts enrolled (target was 7,000; extra came from a UI bulk add of active readers). First 100 were the oldest cold leads: 15 of them blocked by GHL as invalid addresses, so cold leads (`cold leads 1-1000`) and `possibly_deliverable` are excluded from later batches.
