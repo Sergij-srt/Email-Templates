@@ -22,7 +22,7 @@ Tasks agreed with Serhii to do later. Newest first.
 8. SPF/DKIM/DMARC - closed 4 Dec by Serhii (DNS changes skipped). SPF ok on all three. DMARC: DM p=none without rua (add rua), AFM p=none with rua (move to quarantine after 2 clean weeks), CR p=quarantine. DNS changes are registrar-side.
 9. Scoring on replies/bookings - done; open-based hot/warm tags deleted 2 Dec.
 10. One UTM + tag scheme - done for new campaigns; legacy tag clean-up partly done (hot/warm removed).
-11. Fixed links + test send before each campaign - links fixed; test-send step still manual.
+11. Fixed links + test send before each campaign - done 4 Dec: scheduled task "Email pre-send QA (DM, AFM, CR)" runs Mon-Fri 07:57 and 12:57 London. It checks new or scheduled campaigns and templates updated in the last 26 h in all three sub-accounts (subject, sender, unsubscribe link, links, merge fallbacks). It test-sends every A/B version to Serhii's GHL user and pauses a campaign only if the subject or unsubscribe link is missing. Needs the GHL connector added to the task in claude.ai.
 12. Reporting - done: live scorecard https://claude.ai/artifact/LmM55KigHjzzAqZMGSvWSr and `reports/2026-11-monthly-email-report.md`.
 
 - BearingPoint tracked CTA page ready: `dm/2026-12-bearingpoint/cta-page-email-danilo-bearingpoint.html` (GHL blocks mailto: as trigger-link/redirect target and HTML uploads, so it must be pasted into a funnel step /email-danilo-bearingpoint). Then switch template D's email CTA to that URL.
