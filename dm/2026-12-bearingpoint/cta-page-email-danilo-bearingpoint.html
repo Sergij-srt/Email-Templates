@@ -1,0 +1,96 @@
+<!--
+  BearingPoint CTA page - the tracked hop between the email button and a pre-written email.
+  GHL page to create: funnel "AI Email Campaigns - Thank you page!" -> new step, path /email-danilo-bearingpoint.
+  Paste this whole file into ONE full-width Custom Code element; delete every other section.
+
+  GHL counts only http(s) clicks; a mailto: button is never counted. The email button links here,
+  GHL records the click, and this page opens the reader's email app with a pre-written email
+  TO Danilo's BearingPoint address and BCC danilo@mail.aifirstmaker.com (the copy lands in GHL
+  Conversations, so the "Customer replied" workflow creates the opportunity and Danilo's task).
+  No query parameter changes the address or redirects anywhere. No cookies, no analytics.
+-->
+<style>
+  :root{--ink:#1f1f1f;--grey:#4d4d4d;--burg:#D52B1E;--burg-d:#A8231A;--bg:#FAF8F7;--line:#e6e0d8;--soft:#FFF1F0}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--grey);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+  .top{background:#fff;border-bottom:4px solid #FF3D47}
+  .top-in{max-width:560px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo img{height:38px;width:auto;display:block}
+  .site{font-size:13px;color:var(--grey);text-decoration:none}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 18px 40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 24px}
+  .who{display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+  .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 64px;background:#eee}
+  .who b{display:block;font:700 18px/1.25 Georgia,'Times New Roman',serif;color:var(--ink)}
+  .who span{display:block;font-size:13px;line-height:1.4;color:#777}
+  .eyebrow{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--burg)}
+  h1{margin:0 0 12px;font:400 27px/1.25 Georgia,'Times New Roman',serif;color:var(--ink)}
+  .lead{margin:0 0 16px;font-size:15px;line-height:1.65}
+  .pick{margin:0 0 18px;padding:12px 14px;border-left:3px solid var(--burg);background:var(--soft);font-size:14px;line-height:1.5;color:var(--ink)}
+  .pick[hidden]{display:none}
+  .kw{display:inline-block;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--burg);font-weight:700;letter-spacing:.06em}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:16px;border-radius:6px;
+       background:var(--burg);color:#fff;font:700 16px/1.2 Arial,Helvetica,sans-serif;text-decoration:none}
+  .btn:hover{background:var(--burg-d)}
+  .note{margin:12px 0 0;font-size:13px;line-height:1.5;color:#777;text-align:center}
+  .alt{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+  .alt p{margin:0 0 10px;font-size:13px;color:#777}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:6px;
+        border:1px solid var(--line);background:#faf8f5;color:var(--ink);font:600 13px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}
+  .chip:hover{border-color:var(--burg)}
+  .foot{margin:22px 0 0;text-align:center;font-size:12px;line-height:1.6;color:#777}
+  .foot a{color:var(--grey)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);opacity:0;transition:.2s;background:var(--ink);color:#fff;padding:10px 16px;border-radius:6px;font-size:13px;pointer-events:none}
+  .toast.on{opacity:1}
+  @media (max-width:420px){h1{font-size:23px}.card{padding:22px 18px}}
+</style>
+<header class="top"><div class="top-in">
+  <a class="logo" href="https://danilomcgarry.com" rel="noopener"><img src="https://files.leadconnectorhq.com/file/6afab85077a01e46221fed8c/aimcgarry-logo-small-png-yyv9edw34auzpq3l-1.png" alt="AI McGarry"></a>
+  <a class="site" href="https://www.bearingpoint.com/en/about-us/news-and-media/press-releases/bearingpoint-partners-with-danilo-mcgarry/" rel="noopener">The announcement</a>
+</div></header>
+<main class="wrap">
+  <section class="card">
+    <div class="who">
+      <img src="https://files.leadconnectorhq.com/file/6af482f0512d2edab6a04e58/danilo.png" alt="Danilo McGarry">
+      <div><b>Danilo McGarry</b><span>Global BearingPoint Ambassador</span></div>
+    </div>
+    <p class="eyebrow">Email Danilo at BearingPoint</p>
+    <h1>Your email to Danilo is opening&hellip;</h1>
+    <p class="lead">It is already written. Add one line about your organisation&rsquo;s main AI priority, then press send.</p>
+    <a class="btn" id="go" href="mailto:ce-danilo.mcgarry@bearingpoint.com">&#9993;&nbsp; Open the email</a>
+    <p class="note">Goes to <b>ce-danilo.mcgarry@bearingpoint.com</b>. Danilo replies himself.</p>
+    <div class="alt">
+      <p>Email app didn&rsquo;t open? Write from your browser instead:</p>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+  <p class="foot"><a href="https://danilomcgarry.com" rel="noopener">danilomcgarry.com</a> &middot; Unit 182, 54 Bloomfield Avenue, Belfast, Northern Ireland, BT5 5AD</p>
+</main>
+<div class="toast" id="toast">Copied</div>
+<script>
+(function(){
+  var TO  = 'ce-danilo.mcgarry@bearingpoint.com';
+  var BCC = 'danilo@mail.aifirstmaker.com';
+  var subject = 'Exploring AI value with BearingPoint';
+  var body = 'Hi Danilo,\n\nI\'d like to explore how BearingPoint and you could help our organisation get more value from AI.\n\nOur main priority right now: \n\nBest regards,\n';
+  var enc = encodeURIComponent;
+  var mailto  = 'mailto:' + TO + '?bcc=' + enc(BCC) + '&subject=' + enc(subject) + '&body=' + enc(body);
+  var gmail   = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(TO) + '&bcc=' + enc(BCC) + '&su=' + enc(subject) + '&body=' + enc(body);
+  var outlook = 'https://outlook.office.com/mail/deeplink/compose?to=' + enc(TO) + '&bcc=' + enc(BCC) + '&subject=' + enc(subject) + '&body=' + enc(body);
+  var $ = function(id){ return document.getElementById(id); };
+  $('go').href = mailto;
+  $('chips').innerHTML =
+      '<a class="chip" target="_blank" rel="noopener" href="' + gmail + '">Open in Gmail</a>'
+    + '<a class="chip" target="_blank" rel="noopener" href="' + outlook + '">Open in Outlook</a>'
+    + '<a class="chip" href="#" data-copy="' + TO + '">Copy address</a>';
+  setTimeout(function(){ location.href = mailto; }, 600);
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-copy]'); if (!t) return; e.preventDefault();
+    var v = t.getAttribute('data-copy');
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(function(){
+      $('toast').textContent = 'Copied: ' + v; $('toast').classList.add('on'); setTimeout(function(){ $('toast').classList.remove('on'); }, 1600);
+    }, function(){ prompt('Copy this:', v); });
+  });
+})();
+</script>
