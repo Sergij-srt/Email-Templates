@@ -6,12 +6,12 @@ For Danilo. GHL campaign statistics, pulled 4 Dec 2026.
 
 - 82,000 emails delivered across three brands with healthy deliverability: bounces 0.3-0.8%, one spam complaint in the whole week.
 - Opens are strong: DM 54% on the BearingPoint launch, AFM 57%, Certified Renewables up from 14.6% to 20.6% after the copy rewrite.
-- 29 human replies. From now on every human reply, on all three brands, automatically opens an opportunity with a task.
+- No human replies to campaign emails this week. GHL's "replied" counter shows 29, but we checked every inbound email in Conversations on all three brands: they are out-of-office notices, "no longer with the company" messages, bounces and corporate spam-filter notices. The reply workflows now filter these out; one inbound sales pitch to DM (a Swedish tender offer) still got through and has been flagged.
 - Clicks are reported two ways, because corporate security scanners click every link the moment an email arrives. The human figure is the one to manage by.
 
 ## By brand
 
-| Brand | Campaign | Delivered | Open | Clicks (GHL) | Human replies |
+| Brand | Campaign | Delivered | Open | Clicks (GHL) | Replies (GHL counter, all automatic) |
 |---|---|---|---|---|---|
 | DM | BearingPoint launch, A/B/C/D | 5,803 | 54.2% | 1.31% | 4 |
 | DM | BearingPoint, rest of list (D) | 4,253 | 37.5% | 0.52% | 3 |
@@ -25,7 +25,7 @@ For Danilo. GHL campaign statistics, pulled 4 Dec 2026.
 
 **BearingPoint variants.** D (optimised: early link, pre-written email, P.S. question) had the best clicks, 1.78%; plain-text B the lowest, 0.83%. Opens were equal (~54%), so the content made the difference. D went to the rest of the list.
 
-**Certified Renewables.** The rewritten Historia emails lifted opens by six points. Variant A (January price cap news) led on opens (23.5%) and replies (3).
+**Certified Renewables.** The rewritten Historia emails lifted opens by six points. Variant A (January price cap news) led on opens (23.5%).
 
 ## Fixed this week
 
@@ -36,6 +36,6 @@ For Danilo. GHL campaign statistics, pulled 4 Dec 2026.
 ## Next week
 
 1. AFM: resolve a delivery issue on the latest resend (GHL shows about 6,000 failed sends since 3 Dec) before the next batch.
-2. Publish the tracked "Email Danilo" page so BearingPoint replies show up as clicks.
+2. The tracked "Email Danilo" page is live in the BearingPoint emails; its clicks show from today's sends.
 3. AFM calendar so booking clicks become meetings.
 4. Exclude contacts unengaged in the last five campaigns from every new send.
