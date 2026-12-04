@@ -30,6 +30,15 @@ MAILTO_D = (f"mailto:{BP_MAIL}?bcc=danilo@mail.aifirstmaker.com"
             "%20our%20organisation%20get%20more%20value%20from%20AI.%0D%0A%0D%0AOur%20main%20priority%20right%20now%3A%20"
             "%0D%0A%0D%0ABest%20regards%2C%0D%0A")
 
+# Tracked page (GHL funnel step /email-danilo-bearingpoint, published 4 Dec 2026): GHL counts the
+# click, then the page opens the same pre-written email (TO BearingPoint, BCC GHL).
+PAGE_D = "https://go.danilomcgarry.com/email-danilo-bearingpoint"
+
+
+def page_link(content):
+    return f"{PAGE_D}?c={content}&amp;{UTM}&amp;utm_content={content}"
+
+
 SUBJECT = "A new partnership. A bigger mission. Let's make AI pay."
 PREVIEW = "Why I've partnered with BearingPoint and what this means for your business."
 
@@ -349,8 +358,8 @@ def variant_d():
     body = ('<div style="height:20px;line-height:20px;">&nbsp;</div>' + GREETING + p(P_OPEN[0]) + p(announce)
             + image("d-image", caption=False, pad="4px 0 26px") + "".join(p(x) for x in P_OPEN[2:])
             + P_DIFFERENT + why_block() + h2("Our three priorities for 2027") + priorities_list() + means_block()
-            + h2("Join us") + p(P_JOIN) + contact_line(MAILTO_D)
-            + ctas("d", label="Start a conversation with me &rarr;", mailto=MAILTO_D,
+            + h2("Join us") + p(P_JOIN) + contact_line(page_link("d-address"))
+            + ctas("d", label="Start a conversation with me &rarr;", mailto=page_link("d-button"),
                    note="Takes 30 seconds: the email is pre-written. Or simply reply to this one.") + '<div style="height:26px;line-height:26px;">&nbsp;</div>'
             + close_block() + ps)
     return page("BearingPoint announcement / D - optimised (letter-first, early link, reply P.S.)", body,
