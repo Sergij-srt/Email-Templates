@@ -15,11 +15,11 @@ Tasks agreed with Serhii to do later. Newest first.
 1. Exclude bounced + email DND - done (2-strike bounce suppression, guards in every campaign).
 2. AFM bounce suppression workflow - done.
 3. Seeds + role addresses suppressed - done.
-4. Replies into GHL - done via BCC; hi@ (DM) / alex@ (AFM) inbox connection still manual in GHL (Settings > Profile > Integrations).
+4. Replies into GHL - done via BCC (closed 4 Dec; inbox connection not needed).
 5. GHL calendars - open: AFM "Schedule an Appointment" is active but has no team member and no meeting location; waiting on Danilo's developer. DM stays reply-first.
 6. Customer replied workflow - done in DM, AFM and (3 Dec) Certified Renewables: `CR | Email - Customer replied -> Pipeline + task for Ben` + `CR | Hygiene - Opt-out by reply -> Email DND`.
 7. Non-opener cut-off - rule set 3 Dec: every new native campaign excludes GHL segment `unengaged_last_5_campaigns` (DM 8,696, CR 216, AFM 0 because AFM sends by workflow). BearingPoint exempt at Danilo's request.
-8. SPF/DKIM/DMARC - SPF ok on all three. DMARC: DM p=none without rua (add rua), AFM p=none with rua (move to quarantine after 2 clean weeks), CR p=quarantine. DNS changes are registrar-side.
+8. SPF/DKIM/DMARC - closed 4 Dec by Serhii (DNS changes skipped). SPF ok on all three. DMARC: DM p=none without rua (add rua), AFM p=none with rua (move to quarantine after 2 clean weeks), CR p=quarantine. DNS changes are registrar-side.
 9. Scoring on replies/bookings - done; open-based hot/warm tags deleted 2 Dec.
 10. One UTM + tag scheme - done for new campaigns; legacy tag clean-up partly done (hot/warm removed).
 11. Fixed links + test send before each campaign - links fixed; test-send step still manual.
