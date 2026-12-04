@@ -6,7 +6,7 @@ For Danilo. GHL campaign statistics, pulled 4 Dec 2026.
 
 - 82,000 emails delivered across three brands with healthy deliverability: bounces 0.3-0.8%, one spam complaint in the whole week.
 - Opens are strong: DM 54% on the BearingPoint launch, AFM 57%, Certified Renewables up from 14.6% to 20.6% after the copy rewrite.
-- 29 human replies, each one turned into an opportunity with a task.
+- 29 human replies. From now on every human reply, on all three brands, automatically opens an opportunity with a task.
 - Clicks are reported two ways, because corporate security scanners click every link the moment an email arrives. The human figure is the one to manage by.
 
 ## By brand
