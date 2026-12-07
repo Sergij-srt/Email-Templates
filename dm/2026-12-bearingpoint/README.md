@@ -108,3 +108,48 @@ The guard runs before the drip, so suppressed contacts do not use up send slots.
 **Statistics.** The step ids did not change, so GHL step statistics are cumulative. Round 2 = current statistics minus `round1-baseline-2026-12-07.json`.
 
 **Audience.** About 36,367 contacts have neither the BearingPoint tag nor any suppression, cold-lead or possibly_deliverable tag. Of these, 6,881 were already sent the native campaign and need the `native-d` tag, which leaves about 29.5k.
+
+## Round 3 (from 7 Dec 2026, ~10:25 UTC): premium design vs letter
+
+**Why.** CR's premium design was approved, so the same system was built in BearingPoint colours and tested against the letter-style D.
+
+| Branch | Template id | Now | Layout | Picker |
+|---|---|---|---|---|
+| A | `6b0fda377f3d65e538b78dcd` | **A3 premium** (`variant-a3-premium.html`) | premium | no |
+| B | `6b0fda7963777a4a5e9a25a7` | B2 (unchanged) | letter | yes |
+| C | `6b0fdb196b840484eb00baca` | **C3 premium** (`variant-c3-premium-picker.html`) | premium | yes |
+| D | `6b0fe83b7f3d65e538b8f909` | D (unchanged, control) | letter | no |
+
+A 2x2 design. Premium vs letter = (A3 + C3) vs (B2 + D). Picker vs none = (B2 + C3) vs (A3 + D).
+
+**Premium layout (`build_premium.py`), in order:**
+1. Header with Danilo's face, name and the AI McGarry logo, then the red BearingPoint rule.
+2. The announcement image as the hero, then a maroon hero panel:
+   - eyebrow "Partnership announcement";
+   - H1 "It's time to make AI pay.";
+   - the announcement sentence, with a link to the press release;
+   - the red button "Talk to me about AI at your organisation →".
+3. The story, with "BearingPoint is different." as a pull quote.
+4. A stat band: 15,000+ professionals / 70+ countries, taken from Danilo's own sentence.
+5. The priorities as numbered cards (C3 adds the one-click picker below them).
+6. A maroon "What this means for you" panel.
+7. "Join us" with the two buttons.
+8. Signature with photo, then the P.S. asking for a reply.
+
+**Copy.** Danilo's copy is verbatim. The only cut is the filler line "I have an exciting announcement to share with you.", because the hero itself is the announcement.
+
+**Portrait.** Re-encoded `dm-danilo-face-240.jpg` (10 KB, AFM media). The old `danilo.png` was 2.6 MB.
+
+**UTM `utm_content` / `c=`:** `a3-*` and `c3-*` (`early`, `intro`, `image`, `pick-1..3`, `address`, `button`).
+
+The after-send tags keep their round-2 names (`:a2`, `:c2`). Contacts tagged after 7 Dec ~10:25 UTC received A3/C3.
+
+**Stats.** Round 3 = current step stats minus `round2-baseline-2026-12-07.json`. Round 2 ran for only about 220 sends per branch, too few to conclude anything: A2 2 clicks, B2 1, C2 3, D 0.
+
+**QA (A3 and C3):**
+- Rendered in Chromium at 320/375/414/600/1280 px, in normal, images-off and no-`<style>` views. All 30 combinations had no horizontal overflow and no broken images. The versions saved in GHL were re-rendered with the same result.
+- Outlook: VML buttons (the picker uses 470 px so it fits inside its box), longhand fonts and a 600 px ghost table.
+- SpamAssassin 0.0. The white `<h1>` on maroon triggered HTML_FONT_LOW_CONTRAST until its text was wrapped in a coloured `<span>`. D still scores 1.7: low contrast plus an invisible preheader.
+- HTML is 26 KB (A3) and 31 KB (C3); Gmail clips at 102 KB. Images total about 117 KB.
+- Every link returns 200.
+- DNS for mail.aifirstmaker.com: SPF (leadconnector + mailgun) and DKIM selector `krs` pass. DMARC is p=none on the subdomain.
