@@ -1,0 +1,23 @@
+{
+  "note": "Cumulative GHL per-step stats at 2026-12-07 ~11:00 UTC. Use as baseline for the sends running today.",
+  "DM_677d0ff4": {
+    "A3_386f261f": {"sent":2060,"delivered":2044,"opened":1048,"clicked":24,"replied":1},
+    "B2_4c520108": {"sent":2062,"delivered":2047,"opened":1044,"clicked":16,"replied":2},
+    "C3_8a7a9456": {"sent":2124,"delivered":2106,"opened":1050,"clicked":26,"replied":2},
+    "D_109bcd2a":  {"sent":2039,"delivered":2019,"opened":1022,"clicked":30,"replied":1},
+    "queue_today": {"enrolled":9682,"released":1620}
+  },
+  "CR_3350b385": {
+    "A2_61ff90ea": {"sent":6209,"delivered":6161,"opened":1348,"clicked":44},
+    "B_bf376942":  {"sent":6129,"delivered":6069,"opened":961,"clicked":50},
+    "C2_6837a746": {"sent":6470,"delivered":6401,"opened":1293,"clicked":39},
+    "queue_today": {"enrolled":12706,"released":1170},
+    "sample_today": "300 latest recipients: 0% consumer mailboxes, ~6% .uk domains; 63 of 100 sampled carry the 'risky' tag"
+  },
+  "AFM_71754ccc_rerun": {
+    "Email1_2ce67d2c": {"sent":8929,"delivered":6857,"opened":4182,"clicked":2144,"failed":2050},
+    "Email2_ec25fe45": {"sent":9206,"delivered":7160,"opened":4354,"clicked":1390,"failed":2014},
+    "Email3_c21952a8": {"sent":9361,"delivered":7272,"opened":4379,"clicked":3629,"failed":2063},
+    "queue_today": {"enrolled":4745,"released":2575}
+  }
+}
