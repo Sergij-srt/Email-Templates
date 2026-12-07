@@ -19,3 +19,13 @@ UTM `utm_content` = `path_{a2|c2}_{logo|hero_image|hero_button|inline|main_butto
 - Size: HTML about 21 KB (Gmail clips at 102 KB). Images total about 140 KB and are hosted on files.leadconnectorhq.com.
 - SpamAssassin score 0.0. SPF, DKIM (selector k1) and DMARC (p=quarantine) on send.certifiedflippa.com all pass. Every link returns 200.
 - Not tested: real Outlook/Apple Mail/WebKit clients (no Litmus here). Designed emails may land in Gmail's Promotions tab.
+
+## Audience filter (2026-12-07, ~11:10 UTC)
+Opens since the restart stayed near 0% and the queue was mostly corporate mailboxes tagged `risky`.
+The workflow was paused (set to draft), then republished as version 13 with a new if/else step placed after the drip and before the A/B/C split:
+
+- **Eligible**: the contact has none of the tags `hard bouced`, `hard bounced`, `invalid email/bounced` or `risky`, AND the email contains `.uk` or a consumer mailbox domain (gmail, googlemail, hotmail, outlook, live, msn, yahoo, btinternet, sky.com, icloud, me.com, aol, virginmedia, ntlworld, talktalk). These contacts go on to the split.
+- **Everyone else** gets the tag `camp:cr-hist02:filtered-out` and leaves the workflow. Nobody is deleted, so the tag can be removed later to re-target these contacts.
+
+Audience estimate across the `camp #1 for all dec 2026` tag (30,402 contacts): 15,948 have no `risky` tag, and 1,817 of those are UK or consumer addresses.
+"Did not engage in the last 5 campaigns" matched only 113 contacts, and that segment cannot be used as a workflow condition, so it was left out.
