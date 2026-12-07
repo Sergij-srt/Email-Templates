@@ -29,3 +29,16 @@ The workflow was paused (set to draft), then republished as version 13 with a ne
 
 Audience estimate across the `camp #1 for all dec 2026` tag (30,402 contacts): 15,948 have no `risky` tag, and 1,817 of those are UK or consumer addresses.
 "Did not engage in the last 5 campaigns" matched only 113 contacts, and that segment cannot be used as a workflow condition, so it was left out.
+
+## Wave 2: contacts held back by the filter (2026-12-07 evening)
+`risky` does not mean undeliverable. Across the whole list, which is about 60% `risky`, the bounce rate has been 0.7–0.9%.
+The contacts tagged `camp:cr-hist02:filtered-out` are therefore sent a slower, lighter version through a separate workflow, so the wave 1 stats stay clean.
+
+- Workflow **Historia Email 02 — Wave 2 (corporate + risky, careful)**, `f36972c8-8790-4d88-9be7-fc704066441a`. Published with no trigger; contacts enter only through a bulk add.
+- Steps: tag `camp:cr-hist02:wave2` → drip 15/min (half of wave 1's rate) → skip contacts tagged bounced/invalid (they get `camp:cr-hist02:wave2-skipped`) → branch on `risky`:
+  - `risky` contacts get the plain email B only (lightest version, fewest images);
+  - not-`risky` contacts are split 50/50 between B (plain) and C2 (personal estimate).
+- Window: Mon–Fri, 08:00–17:00.
+- Enrolment is staged, with a check between stages:
+  1. `filtered-out` contacts without `risky`: 4,479.
+  2. Next day, only if stage 1 has bounces under 2% and almost no complaints: `filtered-out` contacts with `risky`: 4,255.
