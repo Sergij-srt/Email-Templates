@@ -1,0 +1,21 @@
+{
+  "note": "Cumulative GHL per-step stats at 2026-12-07 ~17:10 UTC (end of sending window). Deltas vs 2026-12-07-snapshot-1100utc.json are in 'delta_since_1100'.",
+  "DM_677d0ff4": {
+    "A3_386f261f": {"sent":3643,"delivered":3628,"opened":2049,"clicked":57,"replied":1,"unsub":2,"permFail":13,"delta_since_1100":{"delivered":1584,"opened":1001,"clicked":33}},
+    "B2_4c520108": {"sent":3684,"delivered":3666,"opened":2036,"clicked":38,"replied":2,"unsub":0,"permFail":18,"delta_since_1100":{"delivered":1619,"opened":992,"clicked":22}},
+    "C3_8a7a9456": {"sent":3712,"delivered":3684,"opened":1981,"clicked":44,"replied":2,"unsub":1,"permFail":23,"delta_since_1100":{"delivered":1578,"opened":931,"clicked":18}},
+    "D_109bcd2a":  {"sent":3742,"delivered":3710,"opened":2065,"clicked":48,"replied":1,"unsub":1,"permFail":30,"delta_since_1100":{"delivered":1691,"opened":1043,"clicked":18}}
+  },
+  "CR_3350b385": {
+    "A2_61ff90ea": {"sent":6380,"delivered":6332,"opened":1358,"clicked":47,"unsub":8,"complained":0,"delta_since_1100":{"delivered":171,"opened":10,"clicked":3}},
+    "B_bf376942":  {"sent":6300,"delivered":6243,"opened":968,"clicked":50,"unsub":4,"complained":0,"delta_since_1100":{"delivered":174,"opened":7,"clicked":0}},
+    "C2_6837a746": {"sent":6669,"delivered":6599,"opened":1308,"clicked":46,"unsub":4,"complained":2,"delta_since_1100":{"delivered":198,"opened":15,"clicked":7}},
+    "guard": "since ~11:15 UTC: ~10,245 contacts tagged camp:cr-hist02:filtered-out; ~430 eligible contacts emailed; ~360 left in drip"
+  },
+  "AFM_71754ccc_rerun": {
+    "Email1_2ce67d2c": {"sent":9636,"delivered":7565,"opened":4800,"clicked":2455,"failed":2050,"delta_since_1100":{"delivered":708,"opened":618,"clicked":311,"failed":0}},
+    "Email2_ec25fe45": {"sent":9928,"delivered":7878,"opened":4979,"clicked":1619,"failed":2014,"delta_since_1100":{"delivered":718,"opened":625,"clicked":229,"failed":0}},
+    "Email3_c21952a8": {"sent":10102,"delivered":8009,"opened":5004,"clicked":4191,"failed":2063,"delta_since_1100":{"delivered":737,"opened":625,"clicked":562,"failed":0}},
+    "queue_today": "4,745 enrolled, all 4,745 emailed (1584/1572/1589)"
+  }
+}
