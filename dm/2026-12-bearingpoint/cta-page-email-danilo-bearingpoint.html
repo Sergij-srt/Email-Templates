@@ -73,7 +73,11 @@
   var TO  = 'ce-danilo.mcgarry@bearingpoint.com';
   var BCC = 'danilo@mail.aifirstmaker.com';
   var subject = 'Exploring AI value with BearingPoint';
-  var body = 'Hi Danilo,\n\nI\'d like to explore how BearingPoint and you could help our organisation get more value from AI.\n\nOur main priority right now: \n\nBest regards,\n';
+  /* p=1..3 comes from the one-click priority picker in the email (whitelisted labels only). */
+  var PRIORITIES = {'1': 'Making AI pay', '2': 'Sovereign and trusted AI', '3': 'Redesigning operating models'};
+  var pick = PRIORITIES[new URLSearchParams(location.search).get('p') || ''] || '';
+  var body = 'Hi Danilo,\n\nI\'d like to explore how BearingPoint and you could help our organisation get more value from AI.\n\nOur main priority right now: ' + pick + '\n\nBest regards,\n';
+  if (pick) { var lead = document.querySelector('.lead'); if (lead) lead.textContent = 'It is already written, with your priority (' + pick + ') filled in. Add a line about your organisation, then press send.'; }
   var enc = encodeURIComponent;
   var mailto  = 'mailto:' + TO + '?bcc=' + enc(BCC) + '&subject=' + enc(subject) + '&body=' + enc(body);
   var gmail   = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(TO) + '&bcc=' + enc(BCC) + '&su=' + enc(subject) + '&body=' + enc(body);

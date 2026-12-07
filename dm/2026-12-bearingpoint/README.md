@@ -1,5 +1,7 @@
 # DM | BearingPoint partnership announcement (Dec 2026)
 
+> **Round 2 is live from 7 Dec 2026.** Templates A, B and C were overwritten with A2, B2 and C2 (all based on D), and D stays as the control. See "Round 2" at the bottom. The table below describes round 1.
+
 Source: `BearingPoint_Partnership_Newsletter.pdf` from Danilo. Copy is verbatim; only a greeting line was added.
 Brief: BearingPoint colours, compliant, sent to all readers and non-readers at a moderate daily volume.
 
@@ -78,3 +80,31 @@ The guard runs before the drip, so suppressed contacts do not use up send slots.
   - replies;
   - BCC'd emails to the BearingPoint address;
   - press-release clicks 2 or more minutes after the send (scanners click within 60 s).
+
+
+## Round 2 (from 7 Dec 2026): everything is built on D, testing ways to raise clicks
+
+**Why.** In round 1 every variant had about 54% opens, but clicks were only 0.8 to 1.7%. D won on clicks, with 28 clicks out of 1,633 delivered (1.71%). The native GHL campaign sent D to 6,881 contacts (39% opens, 0.77% clicks). It was paused on 7 Dec. From now on, sends go only through the workflow.
+
+**What is being tested (a 2x2 design on top of D):**
+
+| Branch | Template id (same as before) | What is new compared with D | UTM / `c=` code |
+|---|---|---|---|
+| A2 | `6b0fda377f3d65e538b78dcd` | A red button "Talk to me about AI at your organisation →" right after the image. Hypothesis: a call to action above the fold, before the long text. | `a2-*`, `a2-early` |
+| B2 | `6b0fda7963777a4a5e9a25a7` | After the priorities list: "Which one matters most to you right now? Pick one:" with 3 buttons, and one click opens a pre-written email with that priority filled in (`&p=1..3`). Hypothesis: a micro-choice is easier than "write to me". | `b2-*`, `b2-pick-1..3` |
+| C2 | `6b0fdb196b840484eb00baca` | Both: the early button and the priority picker. | `c2-*` |
+| D | `6b0fe83b7f3d65e538b8f909` | Unchanged (control). | `d-*` |
+
+`build.py` builds all of these (`variant_d2`, `early_cta`, `priority_picker`). The page `cta-page-email-danilo-bearingpoint.html` reads `?p=1..3` and adds "Our main priority right now: …" to the email body. The funnel step `/email-danilo-bearingpoint` needs the updated version pasted in. Without it, the links still work, just without the priority text.
+
+**Workflow `677d0ff4-320f-41fe-a33e-2a38b3d8533b` (version 11, published):**
+- name: "DM | BearingPoint partnership Dec 2026 - round 2 (A2/B2/C2/D)";
+- drip: 18 per minute (up from 10);
+- the guard also skips:
+  - contacts tagged `camp:2026-12-dm-bearingpoint:native-d` (people who received the native campaign);
+  - contacts tagged with the round-1 tags `:a`, `:b`, `:c` and `:d`;
+- round-2 variant tags: `camp:2026-12-dm-bearingpoint:a2`, `:b2`, `:c2` and `:d2`.
+
+**Statistics.** The step ids did not change, so GHL step statistics are cumulative. Round 2 = current statistics minus `round1-baseline-2026-12-07.json`.
+
+**Audience.** About 36,367 contacts have neither the BearingPoint tag nor any suppression, cold-lead or possibly_deliverable tag. Of these, 6,881 were already sent the native campaign and need the `native-d` tag, which leaves about 29.5k.

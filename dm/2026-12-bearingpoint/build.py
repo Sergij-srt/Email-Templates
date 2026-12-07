@@ -35,8 +35,8 @@ MAILTO_D = (f"mailto:{BP_MAIL}?bcc=danilo@mail.aifirstmaker.com"
 PAGE_D = "https://go.danilomcgarry.com/email-danilo-bearingpoint"
 
 
-def page_link(content):
-    return f"{PAGE_D}?c={content}&amp;{UTM}&amp;utm_content={content}"
+def page_link(content, extra=""):
+    return f"{PAGE_D}?c={content}{extra}&amp;{UTM}&amp;utm_content={content}"
 
 
 SUBJECT = "A new partnership. A bigger mission. Let's make AI pay."
@@ -366,11 +366,85 @@ def variant_d():
                 bg="#ffffff", terms=False)
 
 
+# ---- Round 2 (7 Dec 2026): every branch is built on D; each tests one click lever. ----
+# 2x2 design: early button (yes/no) x one-click priority picker (yes/no).
+#   A2 = D + early button        B2 = D + priority picker
+#   C2 = D + both                D  = control (unchanged)
+# All buttons go to the tracked page, so GHL counts every press as a click.
+
+def early_cta(v):
+    """Compact primary button on the first screen, right after the announcement image."""
+    href = page_link(f"{v}-early")
+    btn = (f'<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" '
+           f'href="{href}" style="height:50px;v-text-anchor:middle;width:520px;" arcsize="6%" stroke="f" fillcolor="{DEEP}">'
+           f'<w:anchorlock/><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">'
+           f'Talk to me about AI at your organisation &rarr;</center></v:roundrect><![endif]-->'
+           f'<!--[if !mso]><!--><a href="{href}" style="display:block;padding:15px 20px;background-color:{DEEP};'
+           f'border-radius:3px;font-family:{FONT};font-size:16px;line-height:21px;font-weight:bold;color:#ffffff;'
+           f'text-align:center;text-decoration:none;">Talk to me about AI at your organisation &rarr;</a><!--<![endif]-->')
+    return (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="width:100%;border-collapse:separate;margin:0 0 8px;"><tr><td style="padding:0;">{btn}</td></tr></table>'
+            f'<p style="margin:0 0 26px;font-family:{FONT};font-size:13px;line-height:19px;color:{TAUPE};text-align:center;">'
+            f'Opens a short pre-written email to me. 30 seconds.</p>')
+
+
+def priority_picker(v):
+    """One-click picker under the three priorities: each option is a tracked link to the page,
+    which opens the pre-written email with that priority already filled in (p=1..3)."""
+    rows = ""
+    for i, (t, _) in enumerate(PRIORITIES, 1):
+        href = page_link(f"{v}-pick-{i}", extra=f"&amp;p={i}")
+        rows += (f'<tr><td style="padding:0 0 8px;"><a href="{href}" style="display:block;padding:13px 16px;'
+                 f'background-color:#ffffff;border:2px solid {DEEP};border-radius:3px;font-family:{FONT};font-size:16px;'
+                 f'line-height:21px;font-weight:bold;color:{DEEP};text-decoration:none;">'
+                 f'<span style="color:{MAROON};">{i}.</span>&nbsp; {t.rstrip(".")} &rarr;</a></td></tr>')
+    return (f'<p style="margin:10px 0 10px;font-family:{FONT};font-size:17px;line-height:26px;font-weight:bold;'
+            f'color:#000000;">Which one matters most to you right now? Pick one:</p>'
+            f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '
+            f'style="width:100%;border-collapse:separate;margin:0 0 6px;">{rows}</table>'
+            f'<p style="margin:2px 0 24px;font-family:{FONT};font-size:13px;line-height:19px;color:{TAUPE};">'
+            f'One click opens a pre-written email to me with your choice filled in.</p>')
+
+
+def variant_d2(v, early, picker, comment):
+    link = (f'<a href="{press(v + "-intro")}" target="_blank" style="color:{DEEP};text-decoration:underline;">'
+            f'strategic partnership with BearingPoint</a>')
+    announce = f"<strong>Today, I&rsquo;m officially announcing my {link} as their Global Ambassador.</strong>"
+    ps = p('<strong>P.S.</strong> Which of the three priorities matters most to your business in 2027? '
+           'Just reply with 1, 2 or 3.', "margin:26px 0 0;")
+    body = ('<div style="height:20px;line-height:20px;">&nbsp;</div>' + GREETING + p(P_OPEN[0]) + p(announce)
+            + image(v + "-image", caption=False, pad="4px 0 " + ("16px" if early else "26px"))
+            + (early_cta(v) if early else "")
+            + "".join(p(x) for x in P_OPEN[2:])
+            + P_DIFFERENT + why_block() + h2("Our three priorities for 2027") + priorities_list()
+            + (priority_picker(v) if picker else "") + means_block()
+            + h2("Join us") + p(P_JOIN) + contact_line(page_link(v + "-address"))
+            + ctas(v, label="Start a conversation with me &rarr;", mailto=page_link(v + "-button"),
+                   note="Takes 30 seconds: the email is pre-written. Or simply reply to this one.")
+            + '<div style="height:26px;line-height:26px;">&nbsp;</div>' + close_block() + ps)
+    return page(comment, body, bg="#ffffff", terms=False)
+
+
+def variant_a2():
+    return variant_d2("a2", True, False, "BearingPoint round 2 / A2 = D + early button")
+
+
+def variant_b2():
+    return variant_d2("b2", False, True, "BearingPoint round 2 / B2 = D + one-click priority picker")
+
+
+def variant_c2():
+    return variant_d2("c2", True, True, "BearingPoint round 2 / C2 = D + early button + priority picker")
+
+
 if __name__ == "__main__":
     for name, fn in (("variant-a-announcement-first.html", variant_a),
                      ("variant-b-plain.html", variant_b),
                      ("variant-c-brief.html", variant_c),
-                     ("variant-d-optimised.html", variant_d)):
+                     ("variant-d-optimised.html", variant_d),
+                     ("variant-a2-d-early-button.html", variant_a2),
+                     ("variant-b2-d-priority-picker.html", variant_b2),
+                     ("variant-c2-d-early-and-picker.html", variant_c2)):
         html = fn()
         (OUT / name).write_text(html)
         print(name, len(html.encode()), "bytes")
