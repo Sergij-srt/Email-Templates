@@ -42,3 +42,13 @@ The contacts tagged `camp:cr-hist02:filtered-out` are therefore sent a slower, l
 - Enrolment is staged, with a check between stages:
   1. `filtered-out` contacts without `risky`: 4,479.
   2. Next day, only if stage 1 has bounces under 2% and almost no complaints: `filtered-out` contacts with `risky`: 4,255.
+
+## Wave 2 stage 2 setup (2026-12-09 ~00:00 UTC)
+Stage 1 (non-risky, 5,316 enrolled) results: bounce ~1.0%, 0 complaints, 0 unsubscribes. CTR was C2 2.33% (60/2574) vs B 0.64% (17/2649).
+- The non-risky split is now **C2 80 / B 20**.
+- The `risky` branch is now a **pilot split**:
+  - 12% get plain B;
+  - 13% get **C light** (`email-c-light-risky.html`, template `6b1898cc6d585febb52af679`; the personal-estimate copy without images; `utm_content=path_c_risky_*`; SpamAssassin 0.0);
+  - 75% get the tag `camp:cr-hist02:wave2-risky-hold` and no email.
+- Release the held 75% only if the pilot has bounces under 3% and 0 complaints.
+- Workflow version 5, republished.

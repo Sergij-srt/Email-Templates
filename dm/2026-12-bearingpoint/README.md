@@ -194,3 +194,10 @@ No control group remains: the improvement is measured as A4 vs A3 in this round,
   - There is an early text link after the announcement and a clickable P.S.
   - SpamAssassin 0.0. The hidden preheader is grey, because white-on-white triggered HTML_FONT_LOW_CONTRAST.
 - The GHL UI shows lifetime figures for A3 (1.51%, since 7 Dec). For today alone, A3 has 2 clicks out of 231 delivered and A4 has 16 out of 1,108. Compare rounds using the baseline files.
+
+## Round 7 (2026-12-09 ~00:00 UTC, before the 08:00 window)
+After 09:20 on 8 Dec, open rates fell to 14–15% for all of A3, A4 and P (it was 45–63% earlier), so the likely cause is deliverability or audience order, not the template. Round-6 CTR: A3 0.55% (16/2910), A4 0.31% (9/2895), P 0.32% (5/1583). A3 has the best click-to-open rate (4.0%).
+- Drip slowed from 18/min to **10/min**.
+- Split set to **A3 60 / A4 40**. P is set to 0% (its history is kept).
+- Workflow version 23, republished.
+- Baseline for round 7 = `reports/2026-12-08-snapshot-2335utc.json`.
