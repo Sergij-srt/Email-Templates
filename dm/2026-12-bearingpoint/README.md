@@ -181,3 +181,8 @@ Changes for round 4:
   - SpamAssassin score 0.0.
   - Test email landed in the Gmail Inbox (Updates, marked Important), and the personalisation rendered correctly.
   - Screenshots: `qa/a3-fold-375.png` and `qa/a4-fold-375.png`.
+
+## Round 5 (8 Dec 2026, ~09:00 UTC): A4 90% / A3 10%, D switched off
+Serhii's decision, based on early round-4 numbers: A4 2 clicks / 65 delivered (3.08%), A3 1 / 127, D 0 / 54. The samples are small.
+The workflow was renamed "round 5 (A4 90 / A3 10)". B2, C3 and D stay in the workflow at 0% so their history is kept.
+No control group remains: the improvement is measured as A4 vs A3 in this round, and vs round 3 (D 1.06%, A3 2.08%).
