@@ -186,3 +186,11 @@ Changes for round 4:
 Serhii's decision, based on early round-4 numbers: A4 2 clicks / 65 delivered (3.08%), A3 1 / 127, D 0 / 54. The samples are small.
 The workflow was renamed "round 5 (A4 90 / A3 10)". B2, C3 and D stay in the workflow at 0% so their history is kept.
 No control group remains: the improvement is measured as A4 vs A3 in this round, and vs round 3 (D 1.06%, A3 2.08%).
+
+## Round 6 (8 Dec 2026, ~09:20 UTC): A3 40% / A4 40% / P plain 20%
+- **P** (`build_p.py` → `variant-p-plain-click.html`, template `6b17cb181e293067347e2be9`) is a plain personal letter, to test whether it reaches Gmail's Primary tab.
+  - No images, no buttons, no colour blocks; Danilo's copy is unchanged.
+  - The links go to the tracked CTA page. Round-1 B used a raw `mailto:`, which click tracking does not count.
+  - There is an early text link after the announcement and a clickable P.S.
+  - SpamAssassin 0.0. The hidden preheader is grey, because white-on-white triggered HTML_FONT_LOW_CONTRAST.
+- The GHL UI shows lifetime figures for A3 (1.51%, since 7 Dec). For today alone, A3 has 2 clicks out of 231 delivered and A4 has 16 out of 1,108. Compare rounds using the baseline files.
