@@ -153,3 +153,31 @@ The after-send tags keep their round-2 names (`:a2`, `:c2`). Contacts tagged aft
 - HTML is 26 KB (A3) and 31 KB (C3); Gmail clips at 102 KB. Images total about 117 KB.
 - Every link returns 200.
 - DNS for mail.aifirstmaker.com: SPF (leadconnector + mailgun) and DKIM selector `krs` pass. DMARC is p=none on the subdomain.
+
+## Round 4 (8 Dec 2026): A3 50% / A4 30% / D 20%
+Round 3 click-through rate (delivered from 11:00 UTC on 7 Dec):
+
+| Variant | Clicks / delivered | CTR |
+|---|---|---|
+| **A3 premium** | 33 / 1,584 | **2.08%** |
+| B2 | 22 / 1,619 | 1.36% |
+| C3 premium + picker | 18 / 1,578 | 1.14% |
+| D control | 18 / 1,691 | 1.06% |
+
+Changes for round 4:
+- **C3 is off.** The in-email picker does not help.
+- **B2 is off.** It is a letter design and loses to A3.
+- **A3 is the main variant.**
+- **A4** (`build_a4.py` → `variant-a4-click.html`, template `6b17be86e2991c4eea6998a3`) is A3 tuned for clicks. Danilo's copy is unchanged.
+  1. The maroon panel with the CTA now comes before the 1200px hero image. On a 375×667 screen the bottom of the main button sits at 389px (in A3 it was at 589px, below the fold in mail apps).
+  2. A soft second CTA sits under the main button: "or read the official announcement →".
+  3. A text link to the announcement follows the 15,000+ / 70+ stat band.
+  4. The P.S. is clickable: "reply with 1, 2 or 3, or tell me in one click →".
+  5. Buttons are personalised when a first name exists: "{Name}, let's talk about AI at your organisation →".
+- **D stays at 20%** as the control, so the improvement is measured against an unchanged baseline.
+- Baseline: `round4-baseline-2026-12-08.json`.
+- QA:
+  - 15 renders (320–1280 px; normal, images-off and no-style): no overflow, no broken images.
+  - SpamAssassin score 0.0.
+  - Test email landed in the Gmail Inbox (Updates, marked Important), and the personalisation rendered correctly.
+  - Screenshots: `qa/a3-fold-375.png` and `qa/a4-fold-375.png`.
