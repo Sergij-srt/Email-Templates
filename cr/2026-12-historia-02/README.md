@@ -63,3 +63,16 @@ Stage 1 (non-risky, 5,316 enrolled) results: bounce ~1.0%, 0 complaints, 0 unsub
 - New `utm_content` values: `path_c_risky_book_inline` and `path_c_risky_book_button`.
 - Source: `email-c-light-booking.html`. Renders: `qa/c-light-booking-{375,1280}.png`, with no overflow at either width.
 - Success metric: bookings in calendar `aLbBuImkPIOBlWMzrvAV` from contacts tagged `camp:cr-hist02:wave2`, not clicks (most clicks come from scanners).
+
+## Wave 2 risky contacts: C2 premium, staged (9 Dec 2026)
+
+The user asked for every risky contact to get the C2 premium template, which was the CTR winner at 2.33%. They agreed to a 25% stage first and the rest after a bounce check.
+
+- **Workflow `f36972c8`, version 8, republished:**
+  - The risky split `b0c5b42a` now sends 100% to step `7320acd6`. That step uses the C2 premium template `6b0ffb1168e98c8bfa0e5eca`, the same one non-risky Path C uses.
+  - The B plain and Hold paths are set to 0% and kept for history.
+- **New trigger:** tag added `camp:cr-hist02:wave2-risky-go`. Contacts are enrolled by tagging them through the API (bulk tag update).
+- **Audience:** `risky` + `camp:cr-hist02:filtered-out`, without `camp:cr-hist02:wave2`. That is 5,412 contacts on 9 Dec. These are the contacts the wave 2 plan intended, not all 33.5k risky contacts in the location.
+  - **Stage 1:** 1,353 contacts (25%), newest by dateAdded first.
+  - **Stage 2:** the remaining ~4,059, only if stage 1 bounces stay under 3% with no complaints. Enrol them the same way, by tagging `camp:cr-hist02:wave2-risky-go`.
+- C light (`6b1898cc…`, booking CTA) is no longer in use.

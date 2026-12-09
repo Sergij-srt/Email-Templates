@@ -221,3 +221,26 @@ The BearingPoint queue is exhausted: only 8 invalid contacts are left, so the ro
   - the `eng:clicked-guide` tag;
   - clicks more than 2 minutes after delivery (earlier clicks are scanners).
 - Source: `build_fu.py`. QA renders: `qa/fu-*.png`. SpamAssassin score 0.0.
+
+## Round 8 (9 Dec 2026): A3/A4 rebuilt with the CR C2 structure
+
+**Situation on 9 Dec.** The user added about 28k new contacts. The workflow now has 35,708 contacts tagged `camp:2026-12-dm-bearingpoint`, and the drip is sending them at 10/min from 08:00 contact time. The earlier note that the queue was exhausted was true only for the ~8k audience at the time.
+
+**Changes.** The A3 and A4 templates were overwritten in place, so the 60/40 split continues:
+- A3: `6b0fda377f3d65e538b78dcd` ← `variant-a3t-trust.html`
+- A4: `6b17be86e2991c4eea6998a3` ← `variant-a4t-trust.html`
+
+The rest of the queue gets the new versions. Built by `build_a5.py`. Danilo's copy is unchanged. Two blocks were added, modelled on CR C2 (2.33% CTR):
+
+1. **"How it works" 01/02/03**, placed after the "What this means for you" panel:
+   - 01 Click the button;
+   - 02 Add one line;
+   - 03 We talk.
+2. **Trust strip** before the signature, built from text only so it still shows with images off:
+   - "As featured in": The Times, CNN, Financial Times, Forbes, WIRED, Bloomberg, MIT EmTech, United Nations;
+   - "Recently advised on AI": Coca-Cola, EY, Capgemini, Standard Chartered, Huntington Bank, CIPD;
+   - a quote from Daniel Scholten (MD, Procel Capital).
+
+All trust items are taken from danilomcgarry.com (home and About pages, read on 9 Dec). Danilo should confirm he is happy for these names to be used in email.
+
+New `utm_content` prefixes are `a3t-*` and `a4t-*`. Renders: `qa/a3t-trust-*.png` and `qa/a4t-trust-*.png`, no overflow at 375 or 1280.
