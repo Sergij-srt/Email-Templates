@@ -52,3 +52,14 @@ Stage 1 (non-risky, 5,316 enrolled) results: bounce ~1.0%, 0 complaints, 0 unsub
   - 75% get the tag `camp:cr-hist02:wave2-risky-hold` and no email.
 - Release the held 75% only if the pilot has bounces under 3% and 0 complaints.
 - Workflow version 5, republished.
+
+## Wave 2 risky pilot: C light switched to a booking CTA (9 Dec 2026)
+
+- Template `6b1898cc6d585febb52af679` was updated in place. Workflow step `7320acd6` loads the template at send time, so the workflow itself did not change.
+- The main button and the inline link now go to the phone-call booking widget for the free quote (calendar `aLbBuImkPIOBlWMzrvAV`, the same one embedded on the site). The URL carries `first_name`, `last_name` and `email` merge fields so the form can be prefilled.
+  - **Prefill is not verified**: Playwright couldn't reach the form step. The copy therefore doesn't promise prefilled details.
+  - Phone is left out because a `+` in a query string turns into a space.
+- The P.S. still links to the site's contact page (`path_c_risky_ps`).
+- New `utm_content` values: `path_c_risky_book_inline` and `path_c_risky_book_button`.
+- Source: `email-c-light-booking.html`. Renders: `qa/c-light-booking-{375,1280}.png`, with no overflow at either width.
+- Success metric: bookings in calendar `aLbBuImkPIOBlWMzrvAV` from contacts tagged `camp:cr-hist02:wave2`, not clicks (most clicks come from scanners).

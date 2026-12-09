@@ -201,3 +201,23 @@ After 09:20 on 8 Dec, open rates fell to 14–15% for all of A3, A4 and P (it wa
 - Split set to **A3 60 / A4 40**. P is set to 0% (its history is kept).
 - Workflow version 23, republished.
 - Baseline for round 7 = `reports/2026-12-08-snapshot-2335utc.json`.
+
+## Follow-up (Dec 2026): R "reply 1/2/3" vs K "calendar link"
+
+The BearingPoint queue is exhausted: only 8 invalid contacts are left, so the round 7 split changes reach nobody. The new tests therefore run in a separate follow-up workflow.
+
+- **Workflow `3ca7f56e-ceb6-4ed9-b81f-ec5f62b16283`**: published, with **no trigger**. Contacts are bulk-added: Contacts → tag `camp:2026-12-dm-bearingpoint` → Select all → Add to Workflow.
+  - Guard: DND, invalid, bounced, seed, role, left company, opted out, OOO, `eng:replied` and skipped contacts are excluded.
+  - Drip: 10 per minute.
+  - Window: Mon–Thu 08:00–17:00 in the contact's timezone.
+  - Split: 50/50 between R and K.
+- **R** (`variant-fu-r-reply.html`, template `6b18a70ae05c26c01b66a76d`, subject "One quick question about AI in 2027"): the main ask is to reply with 1, 2 or 3. The P.S. links the calendar and the guide.
+- **K** (`variant-fu-k-calendar.html`, template `6b18a70bed4d4069596d53eb`, subject "30 minutes on AI in 2027?"): the main link is Danilo's calendar `sS6KVI3cuLkg0yG1Gben`, with name and email prefill parameters (not verified). The first free slot is in January, which the copy says.
+- **Guide link**: trigger link `4wNLS2dI30s0NVDCz6ue` → workflow `67f149f8` (published) tags the contact `eng:clicked-guide` and adds +3 to their score.
+- **Replies**: handled by the existing workflow `7f41b69a` (tag `eng:replied`, +15 score, opportunity, task and notification to Danilo).
+- **Metrics**:
+  - human replies, R vs K;
+  - bookings in `sS6KVI3cuLkg0yG1Gben`;
+  - the `eng:clicked-guide` tag;
+  - clicks more than 2 minutes after delivery (earlier clicks are scanners).
+- Source: `build_fu.py`. QA renders: `qa/fu-*.png`. SpamAssassin score 0.0.
