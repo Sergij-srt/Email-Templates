@@ -76,3 +76,9 @@ The user asked for every risky contact to get the C2 premium template, which was
   - **Stage 1:** 1,353 contacts (25%), newest by dateAdded first.
   - **Stage 2:** the remaining ~4,059, only if stage 1 bounces stay under 3% with no complaints. Enrol them the same way, by tagging `camp:cr-hist02:wave2-risky-go`.
 - C light (`6b1898cc…`, booking CTA) is no longer in use.
+- **Stage 1 result (14:30 UTC, 9 Dec)**, 1,349 sent:
+  - delivered 1,332; bounce 1.26% (17); complaints 0; unsubscribes 0;
+  - opens 9.6%; clicks 8 (0.6%); replies 2.
+- **Stage 2** was enrolled at about 14:35 UTC: 4,059 contacts, 41 batches, 0 errors.
+  - All 5,412 contacts in the audience now have the `wave2-risky-go` tag, and the filter shows 0 left.
+  - At 15/min, the send finishes around 11:00 UTC on Thu 10 Dec, because it only runs Mon–Fri 08:00–17:00.
