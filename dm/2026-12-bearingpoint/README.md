@@ -255,3 +255,28 @@ New `utm_content` prefixes are `a3t-*` and `a4t-*`. Renders: `qa/a3t-trust-*.png
 - **A3 slot** (`6b0fda37…`) ← `variant-a3g-guide.html`: A3T plus "or get my free guide" under the hero button, and a guide link in the P.S.
 - **A4 slot** (`6b17be86…`) ← `variant-a6-guide.html`: A4T with the free guide "How to Scale Your AI Program" as the main button above the fold, repeated in the join block and the P.S. "Talk to me" becomes the secondary link.
   - Guide clicks go through trigger link `4wNLS2dI30s0NVDCz6ue`, so each one tags the contact `eng:clicked-guide` (+3). That is a real-intent signal that does not depend on scanners.
+
+## Follow-up G (10 Dec 2026): free guide, sent to the most recent openers (8,000/day cap)
+
+The user's decision: send today, keep within the location's 8,000 emails/day, and target the people who opened most recently.
+
+**Workflow `3ca7f56e`** (version 5, published) now holds G instead of the old R/K:
+- Trigger: tag added `camp:2026-12-dm-bearingpoint:fu-go`.
+- Guard: the old guard plus `eng:clicked-guide`.
+- Drip: 7/min.
+- Window: Mon–Fri 08:00–17:00, contact time zone.
+- Split: G1/G2 50/50. Both use the same template `6b1a704e31487a52525fac87` (`variant-g-guide-followup.html`, built by `build_g.py`) and differ only by subject:
+  - G1: "Your free copy: How to Scale Your AI Program";
+  - G2: "Quick follow-up (and a free guide)".
+  - Variant tags: `fu-g1` / `fu-g2`.
+- The email is short. The free guide is the only main action: it is the button above the fold, plus an inline link and a P.S. link. Replying is offered as the soft option.
+
+**Audience** (`search-contacts-advanced`):
+- received a campaign variant (any of the `camp:2026-12-dm-bearingpoint:{a,b,c,d,native-d,a2,b2,c2,d2,a4,p}` tags);
+- `lastEmailOpenedDate` before 2026-12-10, so nobody who opened today's email gets a second one the same day;
+- not tagged `eng:replied`, `eng:clicked-guide` or `invalid email/bounced`, and not DND;
+- sorted by `lastEmailOpenedDate`, newest first. About 19.5k contacts match.
+
+**Batches:**
+- Batch 1 (10 Dec): 2,800 contacts. The main campaign still has about 4.8k emails to send today, so 2,800 keeps the day under 8,000.
+- Next batches: from Fri 11 Dec, up to the daily cap, continuing down the same sort order.
