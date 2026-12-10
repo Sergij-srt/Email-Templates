@@ -244,3 +244,14 @@ The rest of the queue gets the new versions. Built by `build_a5.py`. Danilo's co
 All trust items are taken from danilomcgarry.com (home and About pages, read on 9 Dec). Danilo should confirm he is happy for these names to be used in email.
 
 New `utm_content` prefixes are `a3t-*` and `a4t-*`. Renders: `qa/a3t-trust-*.png` and `qa/a4t-trust-*.png`, no overflow at 375 or 1280.
+
+## Round 9 (10 Dec 2026 ~09:30 UTC): click-rate push with a value-first CTA
+
+**Situation at 09:10 UTC, 10 Dec.** The campaign as a whole has 30,218 sent and 30,001 delivered. Open rate is 39.4% and click rate is 0.98% (293 clicks). There have been 9 replies and 0 complaints. About 4k contacts are still in the drip, at 10/min, so the run ends around 16:00 UTC today.
+
+**Diagnosis.** The open rate is close to the consulting benchmark, which is about 46% (MailerLite 2025). The weak point is click-to-open, at about 2.5% against roughly 11% for B2B services and consulting (Plezi). Every main button asks the reader to write an email to Danilo, which is a high-commitment step.
+
+**Changes.** Built by `build_a6.py`. Both templates were overwritten in place, so the 60/40 split is unchanged:
+- **A3 slot** (`6b0fda37…`) ← `variant-a3g-guide.html`: A3T plus "or get my free guide" under the hero button, and a guide link in the P.S.
+- **A4 slot** (`6b17be86…`) ← `variant-a6-guide.html`: A4T with the free guide "How to Scale Your AI Program" as the main button above the fold, repeated in the join block and the P.S. "Talk to me" becomes the secondary link.
+  - Guide clicks go through trigger link `4wNLS2dI30s0NVDCz6ue`, so each one tags the contact `eng:clicked-guide` (+3). That is a real-intent signal that does not depend on scanners.
