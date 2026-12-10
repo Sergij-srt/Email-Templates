@@ -8,7 +8,7 @@ Copy: supplied by Serhii word for word on 10 Dec 2026. Layout: the Historia 02 C
 | Template A/C | `6b1a76ee51daacca0f65a037` "CR \| Historia 03 - Heat pump (gas standing charges)" (premium) |
 | Template B | `6b1a788531487a525260820d` "CR \| Historia 03 - B plain (Heat pump)" (same copy, plain letter) |
 | Workflow | `94eaeeca-2ab8-4b32-8da2-98f090aff18f` "Historia Email 03 — Heat pump / gas standing charges (Dec 2026)", published 10 Dec |
-| Trigger | tag `camp:cr-hist03:go` |
+| Trigger | tag `camp:cr-hist03:go` OR tag `camp:cr-hist03:start` (second trigger added 12:55 UTC) |
 | Steps | tag `camp:cr-hist03` → drip 18/min → guard (bounce tags, `camp:cr-hist02:wave2-skipped`) → A/B/C split 34/33/33 → email; failed guard → tag `camp:cr-hist03:skipped` |
 | Window | Mon–Fri 08:00–17:00 (account tz) → max ~9,720/day, under the 10,000/day cap |
 | Sender | Certified Renewables <info@send.certifiedflippa.com> |
@@ -43,3 +43,14 @@ QA: `qa/heat-pump-375.png`, `qa/heat-pump-1280.png` (no horizontal overflow). Up
 
 A vs B isolates layout, A vs C isolates subject. The first 18 sends (before the split) all went through A.
 Stats: `get-campaign-stats` source `workflow-campaigns`, sourceId `94eaeeca-2ab8-4b32-8da2-98f090aff18f`, subSourceId = step id.
+
+## Enrolment log (10 Dec)
+
+- ~10:00–10:30 UTC: 820 contacts tagged `camp:cr-hist03:go` via MCP agents (newest-first and oldest-first ends of phase 1).
+  356 of them were tagged while the workflow was briefly in draft for the A/B/C edit, so the tag trigger never fired:
+  they carry `camp:cr-hist03:go` but not `camp:cr-hist03`. Lesson: never toggle a tag-triggered workflow to draft while tagging runs.
+- MCP tagging costs ~23k tokens per 100 contacts (search page ~8k + tag response ~15k with full tag history), so 30k contacts is
+  not workable that way. The env's GHL token is AFM's and may not be used for CR.
+- 12:55 UTC: second trigger `camp:cr-hist03:start` added so a GHL UI bulk action (Smart List → select all → Add Tag) can enrol
+  everyone, including the 356. Contacts already in the workflow will not re-enter (allowReEntry false).
+- 12:55 UTC stats: sent 456, delivered 454, bounce 0.44%, 0 complaints, 0 clicks yet. B 127 sent / 10.3% open, C 157 sent / 7.0% open.
