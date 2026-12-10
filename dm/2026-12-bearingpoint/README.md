@@ -280,3 +280,14 @@ The user's decision: send today, keep within the location's 8,000 emails/day, an
 **Batches:**
 - Batch 1 (10 Dec): 2,800 contacts. The main campaign still has about 4.8k emails to send today, so 2,800 keeps the day under 8,000.
 - Next batches: from Fri 11 Dec, up to the daily cap, continuing down the same sort order.
+
+### Batch 2 (approved by Serhii 10 Dec: 6,000 on Fri 11 Dec)
+
+- Audience as above, `lastEmailOpenedDate` 3–9 Dec, not already `fu-go`: **7,939** contacts (10 Dec 13:20 UTC).
+  Counts by lower bound: from 2 Dec 9,767; from 3 Dec 7,939; from 4 Dec 5,021.
+- Drip to go from 7/min to 11/min (≈5,940/day in the 9h window) once batch 1 has drained, so ~6,000 go on Friday and the
+  remaining ~1,900 on Monday morning. Scheduled check `trig_01DWVfjUUtbGG5W7LXEagLiA` at 07:30 UTC on 11 Dec.
+- Tagging ~8k contacts through the MCP costs ~23k tokens per 100, so the enrolment is a GHL UI bulk action
+  (Smart List → select all → Add Tag `camp:2026-12-dm-bearingpoint:fu-go`) on Friday morning, not the evening before:
+  the window is in the contact's time zone, so a tag added in the UK evening would send to US contacts the same night.
+- Batch 1 unsubscribe rate was 1.15% (17 of 1,482): stop batch 2 if it goes above 1.5%.
