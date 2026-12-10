@@ -1,0 +1,33 @@
+# CR | Historia Email 03 — Heat pump / gas standing charges (Dec 2026)
+
+Copy: supplied by Serhii word for word on 10 Dec 2026. Layout: the Historia 02 C2 premium system
+(best CR click rate this week, 2.33% CTR on wave 2), without the solar hero photo.
+
+| | |
+|---|---|
+| Template | `6b1a76ee51daacca0f65a037` "CR \| Historia 03 - Heat pump (gas standing charges)" |
+| Workflow | `94eaeeca-2ab8-4b32-8da2-98f090aff18f` "Historia Email 03 — Heat pump / gas standing charges (Dec 2026)", published 10 Dec |
+| Trigger | tag `camp:cr-hist03:go` |
+| Steps | tag `camp:cr-hist03` → drip 18/min → guard (bounce tags, `camp:cr-hist02:wave2-skipped`) → email / tag `camp:cr-hist03:skipped` |
+| Window | Mon–Fri 08:00–17:00 (account tz) → max ~9,720/day, under the 10,000/day cap |
+| Sender | Certified Renewables <info@send.certifiedflippa.com> |
+| Subject | Gas standing charges may disappear. Heating bills won't. |
+| Preview | The Government has announced a change for 2027. Here is what it could mean for your home. |
+| UTM | `utm_campaign=crs_historia_email_03_heat_pump`, `utm_content=hp1_{hero_button,inline,main_button,logo,footer_site}` |
+
+## Audience and order (Serhii: "start from contacts that received the email Monday–Wednesday")
+
+Unsubscribed (DND) and bounce-tagged contacts excluded at tagging time and again by the guard.
+
+1. Wave 1 recipients (`camp #1 for all dec 2026` without `camp:cr-hist02:filtered-out`), sent Mon–Tue: ~19,660
+2. Wave 2 non-risky (`camp:cr-hist02:wave2` without `risky`), Tue: ~5,316
+3. Risky (`camp:cr-hist02:wave2-risky-go`), Wed–Thu: ~5,412
+
+Total ~30.4k → about 3.3 sending days at 18/min.
+
+## Fact check (10 Dec 2026)
+
+- Gas standing charges: Treasury announced at the 28 Oct 2026 Budget that Ofgem will remove them "in 2027 or as soon as possible after", with costs moving into the unit rate (gov.uk, MSE, ITV).
+- Boiler Upgrade Scheme: £7,500 for air-to-water heat pumps; £9,000 uplift for off-gas-grid homes on oil/LPG in England and Wales, 21 Jul 2026 – 31 Mar 2027 (Ofgem, Energy Saving Trust).
+
+QA: `qa/heat-pump-375.png`, `qa/heat-pump-1280.png` (no horizontal overflow). Upload verified against the previewUrl (40 preheader spacers, 7 tracked links, visible text identical).
