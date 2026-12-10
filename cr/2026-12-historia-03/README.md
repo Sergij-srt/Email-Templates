@@ -5,10 +5,11 @@ Copy: supplied by Serhii word for word on 10 Dec 2026. Layout: the Historia 02 C
 
 | | |
 |---|---|
-| Template | `6b1a76ee51daacca0f65a037` "CR \| Historia 03 - Heat pump (gas standing charges)" |
+| Template A/C | `6b1a76ee51daacca0f65a037` "CR \| Historia 03 - Heat pump (gas standing charges)" (premium) |
+| Template B | `6b1a788531487a525260820d` "CR \| Historia 03 - B plain (Heat pump)" (same copy, plain letter) |
 | Workflow | `94eaeeca-2ab8-4b32-8da2-98f090aff18f` "Historia Email 03 — Heat pump / gas standing charges (Dec 2026)", published 10 Dec |
 | Trigger | tag `camp:cr-hist03:go` |
-| Steps | tag `camp:cr-hist03` → drip 18/min → guard (bounce tags, `camp:cr-hist02:wave2-skipped`) → email / tag `camp:cr-hist03:skipped` |
+| Steps | tag `camp:cr-hist03` → drip 18/min → guard (bounce tags, `camp:cr-hist02:wave2-skipped`) → A/B/C split 34/33/33 → email; failed guard → tag `camp:cr-hist03:skipped` |
 | Window | Mon–Fri 08:00–17:00 (account tz) → max ~9,720/day, under the 10,000/day cap |
 | Sender | Certified Renewables <info@send.certifiedflippa.com> |
 | Subject | Gas standing charges may disappear. Heating bills won't. |
@@ -31,3 +32,14 @@ Total ~30.4k → about 3.3 sending days at 18/min.
 - Boiler Upgrade Scheme: £7,500 for air-to-water heat pumps; £9,000 uplift for off-gas-grid homes on oil/LPG in England and Wales, 21 Jul 2026 – 31 Mar 2027 (Ofgem, Energy Saving Trust).
 
 QA: `qa/heat-pump-375.png`, `qa/heat-pump-1280.png` (no horizontal overflow). Upload verified against the previewUrl (40 preheader spacers, 7 tracked links, visible text identical).
+
+## A/B/C test (added 10 Dec ~10:05 UTC at Serhii's request)
+
+| Path | Step id | Layout | Subject |
+|---|---|---|---|
+| A 34% | `63cb8fee` | premium | Gas standing charges may disappear. Heating bills won't. |
+| B 33% | `5e41cdbe` | plain letter, same copy | same as A |
+| C 33% | `473619f0` | premium | What scrapping gas standing charges means for your heating bill |
+
+A vs B isolates layout, A vs C isolates subject. The first 18 sends (before the split) all went through A.
+Stats: `get-campaign-stats` source `workflow-campaigns`, sourceId `94eaeeca-2ab8-4b32-8da2-98f090aff18f`, subSourceId = step id.

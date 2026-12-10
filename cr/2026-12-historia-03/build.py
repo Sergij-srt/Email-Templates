@@ -168,7 +168,52 @@ To stop receiving marketing emails, <a href="{{{{email.unsubscribe_link}}}}" sty
 """
 
 
+# ---- Variant B: plain letter, same copy (A/B/C test added 10 Dec at Serhii's request) ----
+def plain():
+    u = lambda el: f"{URL}?{UTM}&amp;utm_content=hp_b_{el}"
+    a = lambda el, t: f'<a href="{u(el)}" style="color:#17583e;font-weight:700;text-decoration:underline;">{t}</a>'
+    pad = "&#847;&#8204;&nbsp;" * 15
+    paras = BODY + [
+        "Eligible homes in England and Wales can receive &pound;7,500 towards an air-to-water heat pump. Qualifying off-gas-grid properties replacing oil or LPG heating may receive &pound;9,000 until 31 March 2027.",
+        "Certified Renewables can assess your home, explain any grants you may qualify for and provide a clear, free, no-obligation heat pump quotation. We can also explore whether solar and battery storage would complement your plans. " + a("inline", "Check your heat pump options") + ".",
+    ]
+    body = "".join(f'<p style="margin:0 0 16px;">{x}</p>' for x in paras)
+    return f"""<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{SUBJECT}</title>
+<style>@media only screen and (max-width:480px){{.wrap{{padding:0!important}}.gutter{{padding-left:20px!important;padding-right:20px!important}}}}</style>
+</head>
+<body style="margin:0;padding:0;background-color:#eef3ef;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;">
+<div aria-hidden="true" style="display:none!important;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;">{PREVIEW}{pad}</div>
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#eef3ef">
+<tr><td class="wrap" align="center" style="padding:16px 10px;">
+<!--[if mso]><table role="presentation" width="560" align="center"><tr><td><![endif]-->
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#ffffff" style="max-width:560px;text-align:left;">
+<tr><td class="gutter" style="border-top:4px solid #176044;padding:20px 26px 12px;color:#17583e;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:20px;font-weight:700;">Certified Renewables</td></tr>
+<tr><td class="gutter" style="padding:3px 26px 22px;color:#23352d;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:25px;">
+<p style="margin:0 0 16px;">Hi{{{{#if contact.first_name}}}} <span style="text-transform:capitalize;">{{{{contact.first_name}}}}</span>{{{{/if}}}},</p>{body}<table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:separate;margin:4px 0 0;"><tr><td align="center" bgcolor="#17583e" style="background-color:#17583e;border-radius:6px;"><a href="{u('button')}" style="display:block;padding:14px 22px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:22px;font-weight:700;text-decoration:none;">CHECK MY HEAT PUMP OPTIONS FOR FREE</a></td></tr></table><p style="margin:10px 0 0;color:#4a6055;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;">Request your free engineer consultation and no-obligation quotation on our website.</p>
+<p style="margin:19px 0 0;">Kind regards,<br>The Certified Renewables Team</p>
+</td></tr>
+<tr><td class="gutter" bgcolor="#f4f7f4" style="padding:15px 26px 18px;border-top:1px solid #dce9e0;color:#4a6055;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;">
+<a href="{SITE}?{UTM}&amp;utm_content=hp_b_footer_site" style="color:#4a6055;text-decoration:underline;">www.certifiedrenewables.com</a> | 0203 752 7044 | info@certifiedrenewables.com<br>
+Certified Renewable Solutions Ltd &middot; Company No. 16087435<br>Harrow Business Centre, 429-433 Pinner Road, Harrow, HA1 4HN<br>
+To stop receiving marketing emails, <a href="{{{{email.unsubscribe_link}}}}" style="color:#17583e;text-decoration:underline;">unsubscribe</a>.
+</td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
+</body>
+</html>
+"""
+
+
 if __name__ == "__main__":
     html = page()
     (OUT / "email-heat-pump.html").write_text(html)
     print(len(html.encode()), "bytes,", html.count("utm_content"), "tracked links")
+    b = plain()
+    (OUT / "email-heat-pump-b-plain.html").write_text(b)
+    print("B", len(b.encode()), "bytes,", b.count("utm_content"), "tracked links")
