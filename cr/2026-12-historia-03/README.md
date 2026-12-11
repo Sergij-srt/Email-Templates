@@ -54,3 +54,5 @@ Stats: `get-campaign-stats` source `workflow-campaigns`, sourceId `94eaeeca-2ab8
 - 12:55 UTC: second trigger `camp:cr-hist03:start` added so a GHL UI bulk action (Smart List → select all → Add Tag) can enrol
   everyone, including the 356. Contacts already in the workflow will not re-enter (allowReEntry false).
 - 12:55 UTC stats: sent 456, delivered 454, bounce 0.44%, 0 complaints, 0 clicks yet. B 127 sent / 10.3% open, C 157 sent / 7.0% open.
+- 11 Dec 07:35 UTC: 11,090 enrolled (UI bulk action via `camp:cr-hist03:start`), 4,244 through the drip. Sent 4,195, bounce 0.91%,
+  0 complaints, CTR 0.31%. A 1,413 sent / 4 clicks / 16.5% open; B 1,370 / 4 / 13.1%; C 1,412 / 5 / 15.8%: no winner yet.

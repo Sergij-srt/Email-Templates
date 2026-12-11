@@ -291,3 +291,5 @@ The user's decision: send today, keep within the location's 8,000 emails/day, an
   (Smart List → select all → Add Tag `camp:2026-12-dm-bearingpoint:fu-go`) on Friday morning, not the evening before:
   the window is in the contact's time zone, so a tag added in the UK evening would send to US contacts the same night.
 - Batch 1 unsubscribe rate was 1.15% (17 of 1,482): stop batch 2 if it goes above 1.5%.
+- 11 Dec 07:31 UTC: batch 1 fully sent (2,797 sent, CTR 2.61%, unsub 0.93%, bounce 0.14%, 0 complaints). Queue was empty, so the drip
+  was raised from 7/min to 11/min (workflow version 8, published). Batch 2 not tagged yet at 07:35 UTC.
