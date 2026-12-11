@@ -1,0 +1,7 @@
+{
+  "note": "Per-step GHL stats of workflow 677d0ff4 at 2026-12-07 ~09:05 UTC, before round 2 templates went live. Round-2 result = current stats minus this baseline.",
+  "A_386f261f": {"sent":1660,"delivered":1652,"opened":915,"clicked":21,"unsubscribed":1,"complained":0,"permanentFail":6,"replied":1},
+  "B_4c520108": {"sent":1671,"delivered":1662,"opened":906,"clicked":13,"unsubscribed":0,"complained":0,"permanentFail":9,"replied":1},
+  "C_8a7a9456": {"sent":1688,"delivered":1674,"opened":904,"clicked":20,"unsubscribed":0,"complained":0,"permanentFail":13,"replied":1},
+  "D_109bcd2a": {"sent":1646,"delivered":1633,"opened":874,"clicked":28,"unsubscribed":0,"complained":0,"permanentFail":12,"replied":1}
+}

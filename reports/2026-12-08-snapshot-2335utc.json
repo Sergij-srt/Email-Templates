@@ -1,0 +1,176 @@
+{
+ "note": "Cumulative GHL per-step stats at 2026-12-08 23:35 UTC. 'today' = current minus 2026-12-07-snapshot-1710utc.json (DM/CR wave1) or full stats (new steps). 'round6' = current minus dm/2026-12-bearingpoint/round6-baseline-2026-12-08.json (since ~09:20 UTC).",
+ "DM_677d0ff4": {
+  "A3_386f261f": {
+   "sent": 6930,
+   "delivered": 6886,
+   "opened": 2648,
+   "clicked": 76,
+   "unsub": 3,
+   "replied": 1,
+   "permFail": 41,
+   "today": {
+    "delivered": 3258,
+    "opened": 599,
+    "clicked": 19
+   },
+   "round6": {
+    "delivered": 2910,
+    "opened": 399,
+    "clicked": 16
+   }
+  },
+  "A4_383a8c35": {
+   "sent": 4022,
+   "delivered": 4003,
+   "opened": 938,
+   "clicked": 25,
+   "unsub": 2,
+   "replied": 1,
+   "permFail": 19,
+   "round4_0830_0920": {
+    "delivered": 1108,
+    "opened": 500,
+    "clicked": 16
+   },
+   "round6": {
+    "delivered": 2895,
+    "opened": 438,
+    "clicked": 9
+   }
+  },
+  "P_b847d58f": {
+   "sent": 1597,
+   "delivered": 1583,
+   "opened": 228,
+   "clicked": 5,
+   "unsub": 1,
+   "replied": 0,
+   "permFail": 14
+  },
+  "D_109bcd2a": {
+   "sent": 3911,
+   "delivered": 3878,
+   "opened": 2181,
+   "clicked": 51,
+   "today": {
+    "delivered": 168,
+    "opened": 116,
+    "clicked": 3
+   }
+  },
+  "workflow_log_today": {
+   "added": 7814,
+   "emails": {
+    "A3": 3289,
+    "A4": 4030,
+    "P": 1600,
+    "D": 169,
+    "B2": 125,
+    "C3": 111
+   }
+  }
+ },
+ "CR_wave2_f36972c8": {
+  "B_2e20e562": {
+   "sent": 2677,
+   "delivered": 2649,
+   "opened": 351,
+   "clicked": 17,
+   "replied": 2,
+   "unsub": 0,
+   "complained": 0,
+   "permFail": 28
+  },
+  "C2_a75936e0": {
+   "sent": 2599,
+   "delivered": 2574,
+   "opened": 400,
+   "clicked": 60,
+   "replied": 1,
+   "unsub": 0,
+   "complained": 0,
+   "permFail": 26
+  },
+  "risky_B_491bcb68": "0 sent (stage 2 not started)",
+  "log_today": {
+   "added": 5316,
+   "sendable": 5284,
+   "skipped_bounced_guard": 32
+  }
+ },
+ "CR_wave1_3350b385": {
+  "A2_61ff90ea": {
+   "sent": 6429,
+   "delivered": 6381,
+   "opened": 1371,
+   "clicked": 47,
+   "today": {
+    "delivered": 49,
+    "opened": 13,
+    "clicked": 0
+   }
+  },
+  "B_bf376942": {
+   "sent": 6348,
+   "delivered": 6290,
+   "opened": 980,
+   "clicked": 51,
+   "today": {
+    "delivered": 47,
+    "opened": 12,
+    "clicked": 1
+   }
+  },
+  "C2_6837a746": {
+   "sent": 6702,
+   "delivered": 6631,
+   "opened": 1320,
+   "clicked": 46,
+   "complained": 2,
+   "today": {
+    "delivered": 32,
+    "opened": 12,
+    "clicked": 0
+   }
+  },
+  "log_today": "drip remainder finished: 130 eligible emailed, ~485 tagged filtered-out"
+ },
+ "AFM_71754ccc_rerun": {
+  "status": "draft",
+  "sent_today": 0,
+  "log_today": {
+   "paused_due_to_draft_mode": 3650
+  },
+  "note": "Completed 7 Dec; set to draft 8 Dec 08:22 UTC. The 3,650 paused contacts sit at a Wait step that has no next step."
+ },
+ "AFM_e98d9b1b_dec1_rerun2": {
+  "status": "published",
+  "started": "2026-12-08T08:26Z",
+  "enrolled": 6671,
+  "Email1_2ce67d2c": {
+   "sent": 2051,
+   "delivered": 2040,
+   "opened": 1613,
+   "clicked": 845,
+   "permFail": 11,
+   "unsub": 1
+  },
+  "Email2_ec25fe45": {
+   "sent": 2110,
+   "delivered": 2107,
+   "opened": 1689,
+   "clicked": 596,
+   "permFail": 3
+  },
+  "Email3_c21952a8": {
+   "sent": 2249,
+   "delivered": 2243,
+   "opened": 1827,
+   "clicked": 1597,
+   "permFail": 6,
+   "replied": 1
+  },
+  "note": "opens/clicks inflated by corporate link scanners"
+ }
+}
