@@ -1,0 +1,10 @@
+{
+  "note": "15 Dec 2026 ~12:15 UTC. DM follow-up steps G1/G2 were switched by the user to new copy at ~12:00 UTC (G1 template 6b212b9795e019aabb5f8a3a, G2 6b2112e6a76a54d3f78c0d1b), so new-copy results = these minus this baseline.",
+  "DM_followup_3ca7f56e": {"sent": 18990, "delivered": 18912, "opened": 10264, "clicked": 408, "unsub": 95, "complained": 0, "bounceRate": 0.4,
+    "G2_4f3f3054": {"sent": 9548, "delivered": 9511, "opened": 5107, "clicked": 211, "unsub": 45},
+    "log": {"added": 19586, "drip_resume": 19039, "paused_due_to_draft_mode": 1250}, "drip": "19/min"},
+  "CR_hist03_94eaeeca": {"sent": 14905, "delivered": 14756, "opened": 1823, "clicked": 72, "bounceRate": 0.98, "complained": 0,
+    "A": {"delivered": 4950, "clicked": 22}, "B_plain": {"delivered": 4873, "clicked": 30, "replied": 3}, "C_altsubject": {"delivered": 4934, "clicked": 20},
+    "log": {"added": 20051, "drip_resume": 15045}},
+  "AFM_rerun3_16dc141b": {"sent": 9359, "delivered": 9319, "clicked_raw": 3351, "unsub": 10, "complained": 0, "bounceRate": 0.43, "log": {"added": 15162, "drip_resume": 11131, "skipped": 1769}}
+}
