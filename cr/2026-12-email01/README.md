@@ -31,3 +31,18 @@ UTM `utm_campaign=crs_email01_solar_payback`, `utm_content=<a|b|c>_<element>`.
 - **Workflow for later batches: `73ba74a6-aa16-44ba-b71d-29900b03eae5`**, published: tag `camp:crs-e01:go` -> tag `camp:crs-e01` -> drip 18/min ->
   bounce guard -> split 34/33/33 -> templates A/B/C. Enrol via GHL UI bulk "Add Tag". Exclude anyone who got today's campaign.
 - Why a campaign for today: enrolling 5k contacts in a workflow needs per-contact tagging through the MCP; a campaign with a tag segment does not.
+
+## Result of the test group (16 Dec, 14:00 UTC, 40 min after send) and decision
+
+| Version | Sent | Delivered | Open | Clicks | CTR | Bounce |
+|---|---|---|---|---|---|---|
+| A premium editorial | 1,648 | 1,638 | 21.2% | 14 | 0.85% | 0.61% |
+| B plain letter | 1,654 | 1,647 | 32.7% | 25 | 1.52% | 0.42% |
+| **C premium light** | 1,660 | 1,654 | 26.5% | **79** | **4.78%** | 0.36% |
+
+Variation stats: campaign sourceIds A `VtCSt3skIiFR3e76Ws3j`, B `uem1fj9b4Kf6B7FTHDZY`, C `nyx22CovKK7TKtYfCLiu` (`get-campaign-stats` source `email-campaigns`).
+
+**Decision (Serhii):** C layout for all templates of the series; workflow `73ba74a6` set to C 100% (A/B paths at 0%).
+Subject and preview were identical in all three versions, so "B's subject/preheader" = the series' own subject/preview lines from Danilo's document.
+Emails 02–06 are to be built in the C layout: forest hero with headline + the email's key offer as a two-box comparison + CTA, letter body,
+reviews block, live-text trust marks, logo as the only image.
