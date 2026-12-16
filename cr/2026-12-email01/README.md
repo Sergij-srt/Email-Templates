@@ -46,3 +46,14 @@ Variation stats: campaign sourceIds A `VtCSt3skIiFR3e76Ws3j`, B `uem1fj9b4Kf6B7F
 Subject and preview were identical in all three versions, so "B's subject/preheader" = the series' own subject/preview lines from Danilo's document.
 Emails 02–06 are to be built in the C layout: forest hero with headline + the email's key offer as a two-box comparison + CTA, letter body,
 reviews block, live-text trust marks, logo as the only image.
+
+## Roll-out order for the rest of the list (oldest last email first, ~10k/day)
+
+Workflow `73ba74a6` (C 100%) drips 15/min on Thu 17 Dec (≈8.1k + ~2k campaign winner remainder ≈ 10k), back to 18/min from Fri.
+Enrol by adding tag `camp:crs-e01:go` (GHL UI bulk action), groups in this order; tagging all at once is fine, the drip keeps the daily cap and order:
+
+1. `camp:cr-hist02:wave2` AND NOT `camp:cr-hist03` AND NOT `camp:cr-hist02:wave2-skipped` — last email Historia 02, 8–10 Dec — 10,685
+2. `camp #1 for all dec 2026` AND NOT `camp:cr-hist02:filtered-out` AND NOT `camp:cr-hist03` — last email Historia 02, 7–8 Dec — 12,801
+   (≈3,587 of them got Historia 03 by email campaign on 16 Dec and cannot be told apart: campaigns do not tag)
+3. `camp:cr-hist03` AND Last Email Opened before 16 Nov 2026 (or never) — Historia 03 by workflow, 10–15 Dec, not in today's Email 01 batch — ≈12.8k
+Total ≈36k → about 4 sending days, then Email 02.

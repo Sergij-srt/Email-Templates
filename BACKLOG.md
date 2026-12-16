@@ -75,3 +75,11 @@ Agreed 26 Nov 2026. Not built yet.
 - Campaign guard (pre-send if/else) skips contacts with `status:ooo` while the tag is on.
 - Separate branch, permanent: "left the company" / "no longer with" / "no longer work" → tag `status:left-company` + Email DND + engagement score to 0.
 - Limitation: GHL cannot read the return date from the text, so the wait is fixed (14 / 90 days).
+
+## Standing sending rule (Serhii, 16 Dec 2026) — all three accounts
+
+- We do not follow the day-by-day schedule in Danilo's documents. The cap is ~10,000 emails/day per account and there must be a send every working day.
+- One email at a time: keep sending the current email every day until every contact in the list has had it, then start the next email.
+- Order: the contacts whose last email is the OLDEST go first.
+- GHL "Last Activity" is NOT a reliable proxy: email-campaign sends do not update it (16 Dec: ~8.5k CR campaign sends, only 50 contacts with activity that day).
+  Use the send-date groups we can see (workflow tags) instead, and prefer workflows over email campaigns because workflows tag every recipient.
