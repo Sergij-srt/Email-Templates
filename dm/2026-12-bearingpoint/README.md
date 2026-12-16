@@ -293,3 +293,13 @@ The user's decision: send today, keep within the location's 8,000 emails/day, an
 - Batch 1 unsubscribe rate was 1.15% (17 of 1,482): stop batch 2 if it goes above 1.5%.
 - 11 Dec 07:31 UTC: batch 1 fully sent (2,797 sent, CTR 2.61%, unsub 0.93%, bounce 0.14%, 0 complaints). Queue was empty, so the drip
   was raised from 7/min to 11/min (workflow version 8, published). Batch 2 not tagged yet at 07:35 UTC.
+
+### 16 Dec: G1 to contacts who got the main email but no follow-up (email campaign, not workflow)
+
+- GHL Email Campaign `6b225d0cc11d03b0edcd1c0e` "DM | BearingPoint follow-up G1 to non-followed-up (16 Dec 2026)", from template `6b212b9795e019aabb5f8a3a`.
+- Subject "Following up on my BearingPoint news", preview "A bit more on why I made this move, and what comes next.", from Danilo McGarry <danilo@mail.aifirstmaker.com>.
+- Audience (custom segment, frozen): any of the 11 campaign variant tags (16 tag ids incl. duplicates) AND NOT `...:fu`, `eng:replied`, `status:opted-out-reply`,
+  `status:hard-bounced`, `invalid email/bounced`, `bounced hard`, `status:left-company`, `status:role-address`, `status:seed`, `...:skipped` = **9,010** (estimate).
+- Batch 1,000/hour, Mon–Fri 09:00–17:00 London, first batch 10:00 on 16 Dec (≈8k on 16 Dec, rest 17 Dec).
+- Why a campaign: enrolling thousands of contacts into a workflow needs per-contact tagging through the MCP (~23k tokens per 100 contacts);
+  a campaign with a tag segment and batch schedule needs no tagging.

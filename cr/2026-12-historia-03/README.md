@@ -56,3 +56,14 @@ Stats: `get-campaign-stats` source `workflow-campaigns`, sourceId `94eaeeca-2ab8
 - 12:55 UTC stats: sent 456, delivered 454, bounce 0.44%, 0 complaints, 0 clicks yet. B 127 sent / 10.3% open, C 157 sent / 7.0% open.
 - 11 Dec 07:35 UTC: 11,090 enrolled (UI bulk action via `camp:cr-hist03:start`), 4,244 through the drip. Sent 4,195, bounce 0.91%,
   0 complaints, CTR 0.31%. A 1,413 sent / 4 clicks / 16.5% open; B 1,370 / 4 / 13.1%; C 1,412 / 5 / 15.8%: no winner yet.
+
+## 16 Dec: remaining contacts via email campaigns (plain variant B, the test leader)
+
+| Campaign | Audience (custom segment) | Count | Schedule |
+|---|---|---|---|
+| `6b225d4586c04b1580952567` remaining wave 1 | `camp #1 for all dec 2026` AND NOT `filtered-out`, `camp:cr-hist03` (both tag ids), `hard bouced`, `hard bounced`, `invalid email/bounced` (frozen) | 12,801 | 1,200/h, 09–17 London, from 16 Dec 10:00 |
+| `6b225d4695b3a007c0a1adca` remaining wave 2 | `camp:cr-hist02:wave2` AND NOT `wave2-skipped`, `camp:cr-hist03`, bounce tags (resolved at send) | 10,685 | 1,200/h, from Thu 17 Dec 13:00 |
+
+Template `6b1a788531487a525260820d` (plain), subject and preview as in the workflow, from Certified Renewables <info@send.certifiedflippa.com>.
+Daily volume stays under ~9.6k. Content verified against `email-heat-pump-b-plain.html` (visible text identical, 3 tracked links).
+AFM: no send on 16 Dec (Serhii: wait for new copy from Danilo).
