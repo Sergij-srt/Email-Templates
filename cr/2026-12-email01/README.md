@@ -57,3 +57,17 @@ Enrol by adding tag `camp:crs-e01:go` (GHL UI bulk action), groups in this order
    (≈3,587 of them got Historia 03 by email campaign on 16 Dec and cannot be told apart: campaigns do not tag)
 3. `camp:cr-hist03` AND Last Email Opened before 16 Nov 2026 (or never) — Historia 03 by workflow, 10–15 Dec, not in today's Email 01 batch — ≈12.8k
 Total ≈36k → about 4 sending days, then Email 02.
+
+### 16 Dec evening: roll-out switched to email campaigns (no tagging)
+
+Serhii asked me to do the enrolment myself; tagging ~36k contacts through the MCP is not workable (~23k tokens per 100 contacts),
+so the three queues run as batch email campaigns from template C (`6b228672ee9692197d74cb8c`, content verified: 20 / 7 / 1 img, text identical).
+Workflow `73ba74a6` stays published but empty (for small manual batches).
+
+| Queue | Campaign | Audience (resolved at send time) | Est. | Schedule (London) |
+|---|---|---|---|---|
+| 1 | `6b22f31745ebd0d68d30da42` (src `Nt3q8SghldA2aAEBLJzK`) | wave2 AND NOT hist03 / wave2-skipped / bounce tags | 10,685 | Thu 17 Dec 09:00, 900/h (≈8.1k Thu, rest Fri morning) |
+| 2 | `6b22f31ce049df1d37dd5414` (src `82t1wtpQKCgRC04iI9Zt`) | Dec list AND NOT filtered-out / hist03 / bounce tags | 12,801 | Fri 18 Dec 12:00, 1,000/h (≈6k Fri, ≈7k Mon) |
+| 3 | `6b22f31dc56a3a7c483f1cf5` (src `we1IE0kknQTXMqrg6uJI`) | hist03 AND NOT engaged_last_30_days AND NOT bounce tags | 13,092 | Tue 22 Dec 09:00, 1,100/h (≈9.9k Tue, rest Wed) |
+
+Daily totals: Thu ≈8.1k + ~2k A/B/C winner remainder; Fri ≈8.6k; Mon ≈7k; Tue ≈9.9k; Wed ≈3.2k → then Email 02.
