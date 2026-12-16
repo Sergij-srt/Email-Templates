@@ -4,16 +4,17 @@ Copy: Danilo's document (CRS_December_to_January_2027), email 01, kept as writte
 "during winter months ... during winter months" (repeated phrase) and "1,000's" -> "1,000s".
 
 Three layouts for an A/B/C test, built on what worked this month:
-  A  premium photo  - the C2 system (2.33% CTR, best CR result): hero photo, forest panel, cards, steps, badges.
+  A  premium editorial - logo is the only image: serif headline, whitespace, hairline rules, one dark CTA band
+                        (16 Dec: Serhii asked for no images except the logo, for deliverability).
   B  plain letter   - the Historia 03 test leader (0.62% CTR, the only variant with replies).
-  C  premium light  - no photo: the "two estimates" comparison is the hero, so the offer reads with images off.
+  C  premium light  - forest hero with the "two estimates" comparison; logo only, trust marks as text.
 Same subject, preview, copy and CTA in all three, so the test reads as layout only.
 """
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "2026-12-historia-02"))
-from build_premium import (fs, eyebrow, card, step, LOGO, BADGES, HERO_A, FOREST, GREEN, LIME,  # noqa: E402
+from build_premium import (fs, eyebrow, card, step, LOGO, FOREST, GREEN, LIME,  # noqa: E402
                            INK, MUTED, CREAM, LINE)
 
 OUT = Path(__file__).parent
@@ -128,7 +129,7 @@ def reviews(v, dark=False):
     return (f'<p style="margin:0 0 6px;{fs(20, 24, 800, "#f5b301")}letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>'
             f'<p style="margin:0 0 6px;{fs(17, 24, 800, c)}">We are helping 1,000s of customers</p>'
             f'<p style="margin:0;{fs(15, 22, 400, m)}"><a href="{GOOGLE}" style="color:{GREEN if not dark else LIME};font-weight:700;text-decoration:underline;">Check out our Google reviews</a>'
-            f' &nbsp;&middot;&nbsp; <a href="{WHICH}" style="color:{GREEN if not dark else LIME};font-weight:700;text-decoration:underline;">Which? Trusted Trader</a></p>')
+            '</p>')
 
 
 def signature():
@@ -155,55 +156,6 @@ def phone_line(color=MUTED):
 STEPS = (step('01', 'Share your details', 'Your roof, your tariff and your annual kWh, if you have it.')
          + step('02', 'We do the maths', 'Two payback estimates: panels alone, and with a battery.')
          + step('03', 'You compare', 'Clear figures, explained, with no pressure to go ahead.'))
-
-
-def premium_a():
-    v = V("a")
-    return (head(SUBJECT, "A premium photo") + header(v) + f"""
-<tr><td style="padding:0;font-size:0;line-height:0;" bgcolor="{FOREST}"><a href="{v.href('hero_image')}" style="text-decoration:none;display:block;"><img src="{HERO_A}" width="600" alt="Black solar panels on the roof of a brick home under a blue sky" style="display:block;width:100%;max-width:600px;height:auto;border:0;background-color:{FOREST};{fs(15, 22, 400, '#ffffff')}"></a></td></tr>
-
-<tr><td bgcolor="{FOREST}" class="g" style="background-color:{FOREST};padding:34px 40px 36px;">
-{eyebrow('Your free solar comparison', LIME, 'margin-bottom:12px;')}
-<h1 class="h1" style="margin:0 0 14px;{fs(34, 40, 800, '#ffffff')}letter-spacing:-0.5px;">Will solar pay for itself before you move?</h1>
-<p style="margin:0 0 26px;{fs(17, 26, 400, '#d3e3d9')}">Two payback estimates for your home: one for panels alone, one with a battery.</p>
-{v.button('hero_button', CTA, LIME, FOREST)}
-<p style="margin:14px 0 0;{fs(13, 19, 400, '#9fbcae')}text-align:center;">&#10003; Free &nbsp;&nbsp; &#10003; No obligation &nbsp;&nbsp; &#10003; Your roof, your tariff</p>
-</td></tr>
-
-<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:36px 40px 8px;{fs(17, 27, 400, INK)}">
-<p style="margin:0 0 16px;">{GREETING}</p>
-<p style="margin:0 0 16px;">{P1}</p>
-<p style="margin:0 0 16px;">{P2}</p>
-<p style="margin:0 0 22px;">{P3}</p>
-{eyebrow('The best of both worlds', GREEN)}
-<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
-{card('&#10052;', 'Winter: off-peak charging', 'Your battery can fill up when electricity is cheapest, then power your home at peak times.')}
-{card('&#9728;', 'Sunnier days: free solar energy', 'Spare power from your panels charges the battery for the evening.')}
-</table>
-<p style="margin:10px 0 16px;">{P4}</p>
-</td></tr>
-
-<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:4px 34px 26px;">
-<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="{CREAM}" style="background-color:{CREAM};border-radius:12px;"><tr><td style="padding:18px 6px 6px;">
-{estimates()}
-</td></tr></table></td></tr>
-
-<tr><td bgcolor="{FOREST}" class="g" style="background-color:{FOREST};padding:32px 34px 18px;">
-{eyebrow('How it works', LIME, 'margin-bottom:20px;padding:0 6px;')}
-<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0"><tr>
-{STEPS}
-</tr></table></td></tr>
-
-<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:34px 40px 10px;">
-{v.button('main_button', CTA, GREEN, '#ffffff')}
-{phone_line()}
-</td></tr>
-
-<tr><td bgcolor="#ffffff" class="g" align="center" style="background-color:#ffffff;padding:28px 40px 8px;text-align:center;">
-{reviews(v)}
-<img src="{BADGES}" width="520" alt="TrustMark &middot; RECC &middot; MCS certified &middot; NICEIC &middot; Which? Trusted Trader" style="display:block;width:100%;max-width:520px;height:auto;border:0;margin:20px auto 0;{fs(13, 19, 400, MUTED)}">
-</td></tr>
-""" + signature() + footer(v) + TAIL)
 
 
 def premium_c():
@@ -243,8 +195,7 @@ def premium_c():
 </td></tr>
 
 <tr><td bgcolor="#ffffff" class="g" align="center" style="background-color:#ffffff;padding:26px 40px 8px;">
-{eyebrow('Certified, accredited and independently vetted', MUTED, 'letter-spacing:1.5px;text-align:center;margin-bottom:16px;')}
-<img src="{BADGES}" width="520" alt="TrustMark &middot; RECC &middot; MCS certified &middot; NICEIC &middot; Which? Trusted Trader" style="display:block;width:100%;max-width:520px;height:auto;border:0;margin:0 auto;{fs(13, 19, 400, MUTED)}">
+{trust_text()}
 </td></tr>
 """ + signature() + footer(v) + TAIL)
 
@@ -287,6 +238,95 @@ To stop receiving marketing emails, <a href="{{{{email.unsubscribe_link}}}}" sty
 </body>
 </html>
 """
+
+
+SERIF = "Georgia,'Times New Roman',Times,serif"
+
+
+def sfs(size, lh, weight=400, color=None):
+    c = f"color:{color};" if color else ""
+    return f"{c}font-family:{SERIF};font-size:{size}px;line-height:{lh}px;font-weight:{weight};mso-line-height-rule:exactly;"
+
+
+def trust_text(color=MUTED):
+    items = ["MCS certified", "TrustMark", "RECC", "NICEIC", f'<a href="{WHICH}" style="color:{color};text-decoration:underline;">Which? Trusted Trader</a>']
+    return (f'<p style="margin:0;{fs(12, 20, 700, color)}letter-spacing:1.2px;text-transform:uppercase;text-align:center;">'
+            + " &nbsp;&middot;&nbsp; ".join(items) + '</p>')
+
+
+def rule(color=LINE, pad="0"):
+    return f'<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td style="padding:{pad};"><div style="height:1px;line-height:1px;font-size:1px;background-color:{color};">&nbsp;</div></td></tr></table>'
+
+
+def editorial_row(num, title, text):
+    return (f'<tr><td style="padding:18px 0;border-top:1px solid {LINE};">'
+            f'<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0"><tr>'
+            f'<td width="56" valign="top" style="width:56px;{sfs(28, 32, 400, GREEN)}">{num}</td>'
+            f'<td valign="top"><p style="margin:0 0 4px;{fs(17, 24, 700, FOREST)}">{title}</p>'
+            f'<p style="margin:0;{fs(15, 23, 400, MUTED)}">{text}</p></td></tr></table></td></tr>')
+
+
+def premium_a():
+    """A: editorial premium. Logo is the only image; hierarchy comes from a serif headline, whitespace and hairline rules."""
+    v = V("a")
+    return (head(SUBJECT, "A premium editorial (logo only)") + f"""
+<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;border-radius:14px 14px 0 0;border-top:4px solid {LIME};padding:30px 48px 0;">
+<a href="{v.href('logo', SITE)}" style="text-decoration:none;"><img class="logo" src="{LOGO}" width="180" alt="Certified Renewables" style="display:block;width:100%;max-width:180px;height:auto;border:0;{fs(18, 22, 800, FOREST)}"></a>
+</td></tr>
+
+<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:40px 48px 8px;">
+<p style="margin:0 0 18px;{fs(12, 16, 700, GREEN)}letter-spacing:2.5px;text-transform:uppercase;">Your free solar comparison</p>
+<h1 class="h1" style="margin:0 0 20px;{sfs(38, 46, 400, FOREST)}letter-spacing:-0.3px;">Will solar pay for itself before you move?</h1>
+<p style="margin:0 0 30px;{fs(18, 28, 400, MUTED)}">Two payback estimates for your home: one for panels alone, and one with a battery.</p>
+{v.button('hero_button', CTA, FOREST, '#ffffff')}
+<p style="margin:14px 0 0;{fs(13, 19, 400, MUTED)}text-align:center;">Free &nbsp;&middot;&nbsp; No obligation &nbsp;&middot;&nbsp; No salespeople</p>
+</td></tr>
+
+<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:40px 48px 8px;">
+{rule()}
+</td></tr>
+
+<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:28px 48px 8px;{fs(17, 28, 400, INK)}">
+<p style="margin:0 0 18px;">{GREETING}</p>
+<p style="margin:0 0 18px;">{P1}</p>
+<p style="margin:0 0 18px;">{P2}</p>
+<p style="margin:0 0 18px;">{P3}</p>
+</td></tr>
+
+<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:8px 48px 8px;">
+<p style="margin:0 0 6px;{fs(12, 16, 700, GREEN)}letter-spacing:2.5px;text-transform:uppercase;">The best of both worlds</p>
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+{editorial_row('01', 'Winter: off-peak charging', 'Your battery can fill up when electricity is cheapest, then power your home at peak times.')}
+{editorial_row('02', 'Sunnier days: free solar energy', 'Spare power from your panels charges the battery for the evening.')}
+</table>
+</td></tr>
+
+<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:20px 48px 8px;{fs(17, 28, 400, INK)}">
+<p style="margin:0 0 18px;">{P4}</p>
+</td></tr>
+
+<tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:8px 48px 32px;">
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="{CREAM}" style="background-color:{CREAM};border-radius:12px;"><tr><td style="padding:26px 28px;">
+<p style="margin:0 0 4px;{fs(12, 16, 700, GREEN)}letter-spacing:2.5px;text-transform:uppercase;">What you&rsquo;ll receive</p>
+<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr><td style="padding:14px 0 12px;border-bottom:1px solid {LINE};"><p style="margin:0 0 2px;{sfs(22, 28, 400, FOREST)}">Estimate one &mdash; panels alone</p><p style="margin:0;{fs(15, 22, 400, MUTED)}">What your roof could save on its own.</p></td></tr>
+<tr><td style="padding:14px 0 2px;"><p style="margin:0 0 2px;{sfs(22, 28, 400, FOREST)}">Estimate two &mdash; panels with a battery</p><p style="margin:0;{fs(15, 22, 400, MUTED)}">Free sun on brighter days, cheaper off-peak charging in winter.</p></td></tr>
+</table></td></tr></table>
+</td></tr>
+
+<tr><td bgcolor="{FOREST}" class="g" style="background-color:{FOREST};padding:36px 48px 34px;">
+<p style="margin:0 0 10px;{fs(12, 16, 700, LIME)}letter-spacing:2.5px;text-transform:uppercase;">Ready when you are</p>
+<p style="margin:0 0 24px;{sfs(26, 34, 400, '#ffffff')}">Have your annual kWh handy and we&rsquo;ll do the maths.</p>
+{v.button('main_button', CTA, LIME, FOREST)}
+<p style="margin:14px 0 0;{fs(15, 22, 400, '#b9cfc3')}text-align:center;">Or call us on <a href="{TEL}" style="color:#ffffff;font-weight:700;text-decoration:none;">{PHONE}</a></p>
+</td></tr>
+
+<tr><td bgcolor="#ffffff" class="g" align="center" style="background-color:#ffffff;padding:32px 48px 10px;text-align:center;">
+{reviews(v)}
+<div style="height:20px;line-height:20px;font-size:20px;">&nbsp;</div>
+{trust_text()}
+</td></tr>
+""" + signature() + footer(v) + TAIL)
 
 
 if __name__ == "__main__":
