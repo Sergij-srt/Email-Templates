@@ -71,3 +71,9 @@ Workflow `73ba74a6` stays published but empty (for small manual batches).
 | 3 | `6b22f31dc56a3a7c483f1cf5` (src `we1IE0kknQTXMqrg6uJI`) | hist03 AND NOT engaged_last_30_days AND NOT bounce tags | 13,092 | Tue 22 Dec 09:00, 1,100/h (≈9.9k Tue, rest Wed) |
 
 Daily totals: Thu ≈8.1k + ~2k A/B/C winner remainder; Fri ≈8.6k; Mon ≈7k; Tue ≈9.9k; Wed ≈3.2k → then Email 02.
+
+### 17 Dec: all traffic on C
+Serhii: keep C (4.78% CTR) for every Email 01 send. The A/B/C campaign showed A as `isWinner` before the 09:20 winner send, so it was
+paused at 08:52 London, versions A and B were overwritten with the C content (verified: text identical, 7 tracked links, 1 image),
+and the campaign was resumed. The ~2,040 remainder therefore receives C whichever version GHL picks. Workflow `73ba74a6` = C 100%;
+queue campaigns 1–3 = C only. Per-version stats from 17 Dec onward mix test (layout A/B) and remainder (layout C) under the A/B ids.
