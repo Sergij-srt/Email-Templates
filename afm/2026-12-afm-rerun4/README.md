@@ -27,3 +27,12 @@ Most of them got the original #3 Nov ("Six weeks for a film") in November, 3+ we
   not `camp #2 dec 2026 (rerun #3 nov)` as in `afm/2026-12-afm-rerun3/README.md`.
 - Batch 1,000/hour, 10:00–16:00 London, Mon–Fri = 7,000/day → 17, 18, 21, 22 Dec (+ ~700 on 23 Dec).
 - The Rerun #4 workflow `a99f23dc` stays published but empty: do not add contacts to it while the campaign runs (they would get the email twice).
+
+## 17–18 Dec: cold audience paused, moved to the warmed Rerun #2 audience
+
+- 17 Dec 10:00–11:00: 936 sent to the "never had #4 / Rerun #3" audience, **bounce 3.1%** (29 hard fails) → campaign paused.
+  That 28,746 audience has none of the AFM campaign tags from Aug–Dec (checked) and none of them is DND: it is an unmailed list, not a DND/invalid group.
+- 18 Dec (Serhii: reruns go to the warmed contacts that got Rerun #2): rescheduled the same campaign to
+  `camp #1 dec 2026 (rerun #2 nov)` (`J7GGmGYarX33elPu44uo`, 26,356) AND NOT `camp #2 dec 2026(rerun #3)` AND NOT `status:hard-bounced` = **12,219**
+  (the other ~14k got Rerun #3 with the same story on 14–15 Dec). New sourceId `iWprXLK6r0TOTcGwcQrf`; 1,000/h 10:00–16:00 London:
+  7,000 on Fri 18 Dec, ~5,200 on Mon 21 Dec. The cold 28.7k stay unsent until their addresses are verified.
