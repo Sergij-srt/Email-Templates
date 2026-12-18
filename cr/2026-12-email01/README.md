@@ -77,3 +77,18 @@ Serhii: keep C (4.78% CTR) for every Email 01 send. The A/B/C campaign showed A 
 paused at 08:52 London, versions A and B were overwritten with the C content (verified: text identical, 7 tracked links, 1 image),
 and the campaign was resumed. The ~2,040 remainder therefore receives C whichever version GHL picks. Workflow `73ba74a6` = C 100%;
 queue campaigns 1–3 = C only. Per-version stats from 17 Dec onward mix test (layout A/B) and remainder (layout C) under the A/B ids.
+
+### 18 Dec: subject/preheader test on queue 2 (layout C everywhere)
+Queue 1 open rate was 11.7% (corporate/risky audience). Serhii asked for 3 subject/preheader versions of C.
+Old queue 2 campaign `6b22f31ce049df1d37dd5414` is PAUSED (do not resume: it would double-send). Replaced by
+`6b24fae978b5ded752e497a2` (same audience, frozen; emailContent A/B with per-version subjects; campaign-level preview text cleared so each
+version shows its own HTML preheader):
+
+| Version | Subject | Preheader | File |
+|---|---|---|---|
+| A (control) | Will solar pay for itself before you move? | How being home at lunchtime could change your solar payback estimate. | `email01-c-light.html` |
+| B | Cheaper winter charging for your battery? | Off-peak at night, free sun on brighter days. See what it could save you. | `email01-c-v2.html` |
+| C | Two numbers worth knowing before winter | Panels alone vs panels with a battery: what each could save at your address. | `email01-c-v3.html` |
+
+Test 50% (~6.4k, ~2.1k each) Fri 18 Dec 12:00 London; winner by open rate to the remaining ~6.4k at Mon 21 Dec 09:00 (testDuration 248,400 s).
+Queue 3 (Tue 22 Dec) can take the winning subject/preheader: pause, edit, reschedule on Monday.
