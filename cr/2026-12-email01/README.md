@@ -92,3 +92,5 @@ version shows its own HTML preheader):
 
 Test 50% (~6.4k, ~2.1k each) Fri 18 Dec 12:00 London; winner by open rate to the remaining ~6.4k at Mon 21 Dec 09:00 (testDuration 248,400 s).
 Queue 3 (Tue 22 Dec) can take the winning subject/preheader: pause, edit, reschedule on Monday.
+
+> **22 Dec correction:** the A/B/C and subject-test click results above are scanner clicks, not people; the audience is mostly global corporate addresses. See `research/2026-12-xmas-audit/README.md`.

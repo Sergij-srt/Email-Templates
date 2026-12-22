@@ -254,7 +254,7 @@ New `utm_content` prefixes are `a3t-*` and `a4t-*`. Renders: `qa/a3t-trust-*.png
 **Changes.** Built by `build_a6.py`. Both templates were overwritten in place, so the 60/40 split is unchanged:
 - **A3 slot** (`6b0fda37…`) ← `variant-a3g-guide.html`: A3T plus "or get my free guide" under the hero button, and a guide link in the P.S.
 - **A4 slot** (`6b17be86…`) ← `variant-a6-guide.html`: A4T with the free guide "How to Scale Your AI Program" as the main button above the fold, repeated in the join block and the P.S. "Talk to me" becomes the secondary link.
-  - Guide clicks go through trigger link `4wNLS2dI30s0NVDCz6ue`, so each one tags the contact `eng:clicked-guide` (+3). That is a real-intent signal that does not depend on scanners.
+  - Guide clicks go through trigger link `4wNLS2dI30s0NVDCz6ue`, so each one tags the contact `eng:clicked-guide` (+3). ~~That is a real-intent signal that does not depend on scanners.~~ **Wrong (22 Dec audit): scanners follow trigger links too, see `research/2026-12-xmas-audit/README.md`.**
 
 ## Follow-up G (10 Dec 2026): free guide, sent to the most recent openers (8,000/day cap)
 
