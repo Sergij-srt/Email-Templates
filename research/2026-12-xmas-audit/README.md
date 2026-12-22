@@ -31,13 +31,41 @@ Send time (message export) joined to last click / last open per contact:
 **Withdrawn conclusions:** CR C2 2.33%, CR layout C 4.78%, DM A3G/A6 "CTR doubled", "122 guide downloads", AFM "~6% human clicks".
 None of them is evidence about people. The A/B/C "winners" were picked by scanner behaviour.
 
-## 3. CR audience is wrong for the offer
+## 3. CR: why the open rate fell (rewritten 22 Dec, ~14:45 UTC)
 
-- `camp #1 for all dec 2026`: 30,402 contacts; 196 gmail, 207 hotmail, 49 yahoo, 43 btinternet; 2,277 with `.uk` in the address.
-- First 1,000 recipients on 21 Dec: 1 consumer mailbox, 91 `.uk`; top domains Microsoft, L'Oreal, NBCUniversal, Red Hat, Verizon.
-- The email sells home solar in the UK. 15 booking-form entries 7–22 Dec all came as direct web traffic; the 6 contacts opened had no campaign tags.
-- Queue 3 was segmented (by me) as "NOT engaged in 30 days", so a ~1% open rate was built in.
-- Sender domain `certifiedflippa.com` is a parked Hostinger page, not the brand domain.
+**Not one bad filter: Microsoft 365 mailboxes stopped registering opens for CR.** Mail host (MX) of samples of 100 contacts each, newest-added first:
+
+| Group (total) | Microsoft 365 | Google | Mimecast | Other |
+|---|---|---|---|---|
+| CR, last open 12 Oct-25 Nov, silent since (7,920) | 68% | 1% | 15% | 16% |
+| CR, last open 26 Nov-15 Dec, silent since (4,391) | 85% | 1% | 4% | 10% |
+| CR, opened since 16 Dec (3,128) | 18% | 63% | 0% | 19% |
+| DM, opened on 22 Dec (5,118) | 84% | 1% | 6% | 9% |
+
+- Same mailbox host, same day: DM (`mail.aifirstmaker.com`) registers opens at Microsoft, CR (`send.certifiedflippa.com`) mostly does not. That points at the CR sender, not the platform.
+- SPF, DKIM and DMARC all pass (headers of the 22 Dec test in Gmail), so it is not an authentication fault.
+- Best explanation: Microsoft puts CR in Junk or quarantine. NOT proven: needs a test to a real Microsoft 365 mailbox. A changed scanner policy at Microsoft is the alternative.
+- DM and AFM send from the brand's domain. CR mail names certifiedrenewables.com but comes from certifiedflippa.com, a parked page.
+
+History (GHL stats):
+
+| Campaign | Sent | Open | Click |
+|---|---|---|---|
+| Aug #5 / Sep #1 / Sep #3 | 47-50k | 46.2 / 37.3 / 38.1% | 31.2 / 0.83 / 12.5% |
+| Sep #6 / Oct #1 (25 Sep-5 Oct) | 47k | 8.4 / 9.5% | 0.87 / 0.86% |
+| Oct #3 / Oct #4 | 47k | 42.6 / 43.4% | 0.74 / 0.69% |
+| Nov #1 for All | 46,056 | 34.8% | 0.93% |
+| Nov #2 for All (26 Nov-2 Dec, no filter) | 45,987 | 14.7% | 1.09% |
+| Historia 02 + wave 2 | 30,110 | 17.5% | 0.86% |
+| Email 01 (all parts except queue 3) | ~23,900 | ~15.5% | ~2.6% |
+
+- The fall came with Nov #2, on the full list, before the 7 Dec filter. A similar dip on 25 Sep-5 Oct recovered by itself.
+- What our segmentation did wrong: it cut one list into parts, so each number looks different (21-34% for recent openers, 0.77% for queue 3, built from people with no open in 30 days); 2,630 contacts from the November list have no December campaign tag, 991 of them opened since 1 Oct, and they include fresh solar/battery leads.
+- Correction: "15,782 got no December email" was wrong; most of those got Historia 03.
+- The list: 45,484 of the ~46k were added before 2 May 2025 in a cold company import. Consumer mailboxes: 218 gmail, 296 hotmail, 82 yahoo. This was equally true when opens were 40%, so it explains few enquiries, not the fall.
+
+**Plan:** 1) test placement in a Microsoft mailbox; 2) new sending subdomain on certifiedrenewables.com (DNS at Hostinger), warmed up from openers and real leads; 3) no more never-opener queues from the old domain; 4) the 2,630 go first on the new one.
+Queue 3 could not be paused by API (status "sent" while batches still drip, 409). It has to be paused in the GHL screen.
 
 ## 4. Email design findings (live versions)
 
@@ -49,9 +77,10 @@ None of them is evidence about people. The A/B/C "winners" were picked by scanne
 
 ## 5. Drafts here (NOT uploaded)
 
-`afm-xmas01-v2.html`, `dm-xmas01-v2.html` (build: `build.py`, renders in `qa/`). Danilo's body copy unchanged. New UI labels that need his OK:
-"Reply with your pick: opening 1 / 2" (AFM), "Reply to Danilo" (DM). IAB links restored from his PDF; which of the two URLs belongs to which phrase is my reading.
-Not tested in real Outlook/Gmail.
+`afm-xmas01-v3.html` (AFM; `afm_brand.py`), `dm-xmas01-v2.html`. Build: `build.py`, renders in `qa/`. v3 replaces v2, which used invented red, gold, cream and a serif.
+v3 takes its colours, Inter Tight, pill buttons, labels and logo line from the live CSS of afmcreatorstudio.com. Danilo's body copy unchanged.
+New UI labels that need his OK: "Reply with your pick: opening 1 / 2" (AFM), "Reply to Danilo" (DM). IAB links restored from his PDF; which URL belongs to which phrase is my reading.
+Not tested in real Outlook/Gmail. Clients that ignore web fonts will show Arial.
 
 ## 6. What to measure from now on
 
