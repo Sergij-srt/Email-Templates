@@ -59,7 +59,7 @@ def dm():
 <table role="presentation" align="center" border="0" cellspacing="0" cellpadding="0"><tr><td width="60" style="border-top:1px solid {GOLD};font-size:1px;">&nbsp;</td><td style="padding:0 10px;{f(20, 20, GOLD)}">&#10022;</td><td width="60" style="border-top:1px solid {GOLD};font-size:1px;">&nbsp;</td></tr></table>
 </td></tr>
 <tr><td {s % "0"}>
-<p style="margin:0 0 18px;{f(20, 30, MAR, 400, SERIF)}">If I could play my keynote showreel for the little boy I once was, I&rsquo;d have to translate my own speech for him.</p>
+<p style="margin:0 0 18px;{f(20, 30, MAR, 400, SERIF)}">If I could play my <a href="https://www.youtube.com/watch?v=tkoalJly9do" style="color:{RED};text-decoration:underline;">keynote showreel</a> for the little boy I once was, I&rsquo;d have to translate my own speech for him.</p>
 {p("I didn&rsquo;t speak a word of English until I was six. I didn&rsquo;t have access to a computer until I was 15.")}
 {p("This year I gave 28 talks on AI in more than 15 countries. Over 320,000 people came to listen.")}
 {p("I&rsquo;d love to see his face when I told him, &ldquo;We make a living talking about computers. In English.&rdquo;")}
@@ -74,7 +74,7 @@ def dm():
 <p style="margin:0 0 26px;{f(20, 30, MAR, 400, SERIF)}">From my family to yours, Merry Christmas and a happy, healthy New Year.</p>
 <table role="presentation" border="0" cellspacing="0" cellpadding="0"><tr><td width="72" valign="middle"><img src="{FACE}" width="60" height="60" alt="Danilo McGarry" style="display:block;width:60px;height:60px;border-radius:30px;border:2px solid {GOLD};"></td>
 <td valign="middle" style="{f(17, 24, INK, 700)}">Danilo McGarry<br><span style="{f(14, 20, "#7a6a63")}">Global BearingPoint Ambassador</span></td></tr></table>
-<p style="margin:26px 0 36px;{f(16, 26, INK)}">Curious what that little boy grew up to do? <a href="https://danilomcgarry.com/speeches?{U}&amp;utm_content=v2-ps" style="color:{RED};font-weight:700;">Watch me speak &rarr;</a></p></td></tr>
+<p style="margin:26px 0 36px;{f(16, 26, INK)}">Curious what that little boy grew up to do? <a href="https://www.youtube.com/watch?v=tkoalJly9do" style="color:{RED};font-weight:700;">Watch me speak &rarr;</a></p></td></tr>
 <tr><td bgcolor="{GOLD}" style="background-color:{GOLD};height:5px;line-height:5px;font-size:5px;">&nbsp;</td></tr>
 <tr><td class="g" style="padding:22px 48px 30px;text-align:center;{f(12, 19, "#d9bfb4")}">Advertisement from Danilo McGarry, sent on behalf of Illimitato Limited. Unit 182, 54 Bloomfield Avenue, Belfast, Northern Ireland, BT5 5AD, United Kingdom. You are receiving this email as a business contact of Danilo McGarry. Reply to this email to opt out, or <a href="{{{{email.unsubscribe_link}}}}" style="color:#ffffff;">unsubscribe</a>.</td></tr>"""
     return doc("I&rsquo;d have to translate my own speech", "The two things I needed most were the very things I grew up without.", BG, inner)

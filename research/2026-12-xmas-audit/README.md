@@ -88,3 +88,10 @@ Not tested in real Outlook/Gmail. Clients that ignore web fonts will show Arial.
 ## 6. What to measure from now on
 
 Human replies; form/booking submissions; page events that need a person (button or form on the page, not the email click). Clicks under ~5 minutes after send are ignored.
+
+## DM Christmas link fix, 23 Dec 2026
+
+Danilo reported a wrong link on the "Watch me speak" button. It pointed to `danilomcgarry.com/speeches`; the document links "keynote showreel" to https://www.youtube.com/watch?v=tkoalJly9do, and that link had been dropped when the emails were built.
+Fixed in campaign `6b2b8b45102231f9ffc73897` (paused 12:57, updated, tested, resumed 13:00 UTC) and in templates A `6b291b63abcc9a8b18155f41`, B `6b291b88a5b9a40f97f14954`, C `6b291b996d191294077ab981` (live copies in `dm-live/`). Button and "keynote showreel" both open the video. Visible text identical to before.
+3,217 contacts had already received the old link. AFM and CRS Email 01/02 links were compared with their documents: no wrong ones.
+Lesson: before a send, compare every link annotation in the PDF with the email, not only the text.
