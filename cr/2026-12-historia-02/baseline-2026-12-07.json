@@ -1,0 +1,6 @@
+{
+  "note": "Per-step GHL stats of workflow 3350b385 (Historia 02) at 2026-12-07 ~09:30 UTC, before template C was replaced with the C2 premium design. Later C2 result = current C stats minus this baseline.",
+  "A_61ff90ea_price_cap": {"sent":5807,"delivered":5764,"opened":1347,"clicked":44,"unsubscribed":8,"complained":0,"permanentFail":39,"replied":3},
+  "B_bf376942_evening": {"sent":5730,"delivered":5681,"opened":957,"clicked":49,"unsubscribed":4,"complained":0,"permanentFail":44,"replied":2},
+  "C_6837a746_estimate": {"sent":6072,"delivered":6006,"opened":1290,"clicked":38,"unsubscribed":4,"complained":2,"permanentFail":54,"replied":1}
+}

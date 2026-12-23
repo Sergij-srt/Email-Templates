@@ -1,0 +1,15 @@
+{
+  "note": "Cumulative GHL per-step stats at 2026-12-09 14:30 UTC. 'today' = current minus reports/2026-12-08-snapshot-2335utc.json. DM today includes ~08:00-08:19 sends with the old A3/A4 before the in-place template update.",
+  "DM_677d0ff4": {
+    "A3T_386f261f": {"sent": 9254, "delivered": 9188, "opened": 3414, "clicked": 100, "unsub": 3, "replied": 2, "permFail": 59,
+      "today": {"delivered": 2302, "opened": 766, "clicked": 24, "replied": 1, "unsub": 0, "permFail": 18}},
+    "A4T_383a8c35": {"sent": 5600, "delivered": 5564, "opened": 1427, "clicked": 33, "unsub": 2, "replied": 1, "permFail": 35,
+      "today": {"delivered": 1561, "opened": 489, "clicked": 8, "replied": 0, "unsub": 0, "permFail": 16}},
+    "contacts_tagged_campaign": 35708
+  },
+  "CR_wave2_f36972c8": {
+    "risky_C2_7320acd6_stage1": {"sent": 1349, "delivered": 1332, "opened": 128, "clicked": 8, "replied": 2, "unsub": 0, "complained": 0, "permFail": 17, "bounceRate": 1.26},
+    "log": {"added_to_workflow": 6669, "finished": 6669},
+    "decision": "bounce 1.26% < 3%, 0 complaints -> stage 2 enrolled (tag camp:cr-hist02:wave2-risky-go)"
+  }
+}
