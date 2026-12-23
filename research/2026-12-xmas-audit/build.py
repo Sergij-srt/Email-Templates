@@ -41,7 +41,7 @@ def button(href, text, bg, fg):
             f'<a href="{href}" style="display:block;padding:16px 18px;{f(17, 22, fg, 700)}text-decoration:none;">{text}</a></td></tr></table>')
 
 # ------------------------------------------------------------------ AFM (brand colours from the site, see afm_brand.py)
-import afm_brand
+import afm_brand, afm_brand_bc
 LOGO = "https://assets.cdn.filesafe.space/XUSPyJZ6UXtqvRVTwWbX/media/6a85645d0b1e37f3fec75339.png"
 
 # ------------------------------------------------------------------ DM
@@ -79,5 +79,5 @@ def dm():
 <tr><td class="g" style="padding:22px 48px 30px;text-align:center;{f(12, 19, "#d9bfb4")}">Advertisement from Danilo McGarry, sent on behalf of Illimitato Limited. Unit 182, 54 Bloomfield Avenue, Belfast, Northern Ireland, BT5 5AD, United Kingdom. You are receiving this email as a business contact of Danilo McGarry. Reply to this email to opt out, or <a href="{{{{email.unsubscribe_link}}}}" style="color:#ffffff;">unsubscribe</a>.</td></tr>"""
     return doc("I&rsquo;d have to translate my own speech", "The two things I needed most were the very things I grew up without.", BG, inner)
 
-for n, h in (("afm-xmas01-v3", afm_brand.build(LOGO, doc, mailto, NAME)), ("dm-xmas01-v2", dm())):
+for n, h in (("afm-xmas01-v3", afm_brand.build(LOGO, doc, mailto, NAME)), ("afm-xmas01-v3-b", afm_brand_bc.build_b(LOGO, doc, NAME)), ("afm-xmas01-v3-c", afm_brand_bc.build_c(LOGO, doc, NAME)), ("dm-xmas01-v2", dm())):
     (OUT / f"{n}.html").write_text(h); print(n, len(h.encode()))

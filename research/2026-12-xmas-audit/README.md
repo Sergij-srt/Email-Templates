@@ -79,7 +79,8 @@ Queue 3 could not be paused by API (status "sent" while batches still drip, 409)
 
 `afm-xmas01-v3.html` (AFM; `afm_brand.py`), `dm-xmas01-v2.html`. Build: `build.py`, renders in `qa/`. v3 replaces v2, which used invented red, gold, cream and a serif.
 v3 takes its colours, Inter Tight, pill buttons, labels and logo line from the live CSS of afmcreatorstudio.com. Danilo's body copy unchanged.
-**23 Dec: AFM v3 approved by the user and live** as template `6b2ba2559655b113c539260d`, without the two "Reply with your pick" buttons (approval was on condition that the text is unchanged). All three email steps of workflow `c9ca52c0` now use it; subjects unchanged.
+**23 Dec: AFM v3 approved by the user and live** as template `6b2ba2559655b113c539260d`, without the two "Reply with your pick" buttons (approval was on condition that the text is unchanged). Later the same day the user asked for B and C in brand colours too (`afm_brand_bc.py`): B light editorial `6b2baa993140af05a788e902` (subject B), C plain letter `6b2baa9a3140af05a788e91f`.
+Workflow `c9ca52c0` is published with A dark / B light / C plain, 33/33/34. Body copy identical in all three.
 Campaign `6b2ba2c03eda4a5a63ef7f1b`: up to 7,055 contacts, 1,200/h from 11:00 London on 23 Dec. Campaign sends do not add the tag "camp xmas #1 dec 2026", so exclude these recipients from later Xmas #1 sends.
 New UI label that needs his OK: "Reply to Danilo" (DM). IAB links restored from his PDF; which URL belongs to which phrase is my reading.
 Not tested in real Outlook/Gmail. Clients that ignore web fonts will show Arial.

@@ -94,3 +94,18 @@ Test 50% (~6.4k, ~2.1k each) Fri 18 Dec 12:00 London; winner by open rate to the
 Queue 3 (Tue 22 Dec) can take the winning subject/preheader: pause, edit, reschedule on Monday.
 
 > **22 Dec correction:** the A/B/C and subject-test click results above are scanner clicks, not people; the audience is mostly global corporate addresses. See `research/2026-12-xmas-audit/README.md`.
+
+## Final count, 23 Dec 11:05 UTC (`get-campaign-stats`)
+
+Serhii re-sent the document (`CRS_December_to_January_2027_2.pdf`): text identical to the 16 Dec version.
+
+| Send | Sent | Delivered |
+|---|---|---|
+| A/B/C test 16 Dec + remainder 17 Dec | 6,985 | 6,957 |
+| Queue 1 (17–18 Dec) | 10,601 | 10,489 |
+| Queue 2 (18–21 Dec) | 12,687 | 12,566 |
+| Queue 3 (22–23 Dec) | 12,992 | 12,844 |
+| **Email 01 total** | **43,265** | **42,856** |
+
+Separate: `6b2a29f48d5af30a6a52358f` "Email 01 D" (776 sent 23 Dec, 4.64% bounce), launched by another AI agent of Serhii's; its body copy is not Danilo's text.
+All Email 01 queues are finished. The three paused campaigns must stay paused.
