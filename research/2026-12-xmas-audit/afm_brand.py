@@ -7,7 +7,7 @@ ICE, INK, CY, BLUE, TEAL, MINT, LINE = "#73d3f1", "#030304", "#00b7dd", "#339fee
 F = "'Inter Tight',Inter,Arial,Helvetica,sans-serif"; MONO = "Menlo,Consolas,'Courier New',monospace"
 
 def build(logo, doc, mailto, name):
-    A = "info@mail.afmcreatorstudio.com"; U = "utm_source=ghl&amp;utm_medium=email&amp;utm_campaign=2026-12-afm-xmas01-v3"
+    U = "utm_source=ghl&amp;utm_medium=email&amp;utm_campaign=2026-12-afm-xmas01-v3"
     t = lambda size, lh, c, w=400, x="": f"font-family:{F};font-size:{size}px;line-height:{lh}px;color:{c};font-weight:{w};mso-line-height-rule:exactly;{x}"
     mono = lambda c: f"font-family:{MONO};font-size:11px;line-height:18px;color:{c};letter-spacing:2px;text-transform:uppercase;"
     p = lambda s: f'<p style="margin:0 0 18px;{t(17, 28, "#d5d5d4")}">{s}</p>'
@@ -23,8 +23,8 @@ def build(logo, doc, mailto, name):
         return (f'<table role="presentation" border="0" cellspacing="0" cellpadding="0"><tr><td {"bgcolor=" + chr(34) + ICE + chr(34) if solid else ""} style="{st}border-radius:999px;">'
                 f'<a href="{href}" style="display:inline-block;padding:{15 if solid else 11}px {26 if solid else 20}px;{t(13, 18, INK if solid else FG, 600, "letter-spacing:0.6px;text-transform:uppercase;")}text-decoration:none;" class="pill">{s.replace(" ", "&nbsp;") if not solid else s}&nbsp;&nbsp;&rarr;</a></td></tr></table>')
     def shot(n, s):
-        return (f'<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="{CARD}" style="background-color:{CARD};border:1px solid {LINE};border-radius:28px;margin:0 0 14px;"><tr><td style="padding:26px 26px 24px;">'
-                f'<p style="margin:0 0 18px;{t(21, 29, FG, 600, "letter-spacing:-0.4px;")}">{s}</p>{pill(mailto(A, f"My pick: opening {n}"), f"Reply with your pick: opening {n}", False)}</td></tr></table>')
+        return (f'<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="{CARD}" style="background-color:{CARD};border:1px solid {LINE};border-radius:28px;margin:0 0 14px;"><tr><td style="padding:26px;">'
+                f'<p style="margin:0;{t(21, 29, FG, 600, "letter-spacing:-0.4px;")}">{s}</p></td></tr></table>')
     s = lambda pad: f'class="g" style="padding:{pad} 44px;"'
     glow = f"background-color:{BG};background-image:linear-gradient(180deg,rgba(1,2,2,0) 45%,{BG} 100%),linear-gradient(90deg,{BG} 0%,#04202b 38%,#0a3346 58%,#071a2b 78%,{BG} 100%);"
     inner = f"""
