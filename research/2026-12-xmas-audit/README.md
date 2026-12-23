@@ -95,3 +95,7 @@ Danilo reported a wrong link on the "Watch me speak" button. It pointed to `dani
 Fixed in campaign `6b2b8b45102231f9ffc73897` (paused 12:57, updated, tested, resumed 13:00 UTC) and in templates A `6b291b63abcc9a8b18155f41`, B `6b291b88a5b9a40f97f14954`, C `6b291b996d191294077ab981` (live copies in `dm-live/`). Button and "keynote showreel" both open the video. Visible text identical to before.
 3,217 contacts had already received the old link. AFM Email 01 and CRS Email 02 links match their documents. CRS Email 01 (already sent) differs in one: the Google reviews link opens a Google search, the document links the Google Maps listing.
 Lesson: before a send, compare every link annotation in the PDF with the email, not only the text.
+
+### Video preview, 23 Dec 13:58 UTC
+User approved an exception to "logo only": YouTube cover with a play button under the first sentence, linked to the video. In the campaign from about the 4,272nd contact on, and in template A. B and C keep text links only.
+Clicks before: 47 of 4,256 delivered (1.10%).
