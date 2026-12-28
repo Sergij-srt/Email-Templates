@@ -24,7 +24,7 @@ All CTAs go to `https://go.danilomcgarry.com/mail-to-danilo?w=TOKENOMICS&c=…`.
 - `c` = `tok-e3-<variant>-<position>` (e.g. `tok-e3-a-top`, `tok-e3-c-pick-contracts`)
 - UTM: `utm_source=ghl&utm_medium=email&utm_campaign=2026-11-dm-all-03&utm_content=cta-reply-<variant>-<position>`
 
-Greeting uses `Hi{{#if contact.first_name}} {{contact.first_name}}{{/if}},` with CSS capitalisation (many first names are stored in lower case). An empty name renders "Hi,".
+Greeting uses `Hi{{#if contact.first_name}} {{contact.first_name}}{{/if}},` with CSS capitalisation (many first names are stored in lower case). Correction, 28 Dec 2026: GHL does not evaluate this `{{#if}}` for an empty name, so it renders "Hi ,". Use `Hi {{default contact.first_name "there"}},` in new templates.
 
 Image: `crane-paperclip-ai-cost.jpg` in DM Media Storage.
 

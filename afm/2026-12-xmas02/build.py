@@ -7,7 +7,8 @@ sys.path.insert(0, str(HERE.parents[1] / "research/2026-12-xmas-audit")); sys.do
 from afm_brand import BG, FG, MUT, CARD, ICE, INK, CY, BLUE, MINT, LINE, F, MONO
 from afm_brand_bc import PAPER, BODY, SOFT, HAIR, t, footer, fonts, lights
 LOGO = "https://assets.cdn.filesafe.space/XUSPyJZ6UXtqvRVTwWbX/media/6a85645d0b1e37f3fec75339.png"
-NAME = 'Hi{{#if contact.first_name}} <span style="text-transform:capitalize;">{{contact.first_name}}</span>{{/if}},'
+# GHL ignores {{#if}} here and leaves "Hi ,"; {{default ...}} is the supported fallback (checked 28 Dec 2026)
+NAME = 'Hi {{default contact.first_name "there"}},'
 SA, SB = "300 metres in 42 minutes. A personal best.", "What if your Christmas ad had a second episode?"
 PRE = "Where global brands plan to spend in 2027 and why the sequel matters."
 def url(v, el, path="", frag=""): return f"https://afmcreatorstudio.com/{path}{'&amp;' if '?' in path else '?'}utm_source=ghl&amp;utm_medium=email&amp;utm_campaign=2026-12-afm-xmas02&amp;utm_content={v}-{el}{frag}"

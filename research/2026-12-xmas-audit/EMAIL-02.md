@@ -1,6 +1,6 @@
 # Email 2 (New Year) - DM and AFM, prepared 28 Dec 2026
 
-Status: templates uploaded, both workflows are DRAFT, nobody enrolled, nothing sent to contacts.
+Status: templates uploaded, both workflows PUBLISHED on 28 Dec (no triggers), nobody enrolled, nothing sent to contacts.
 
 | | DM | AFM |
 |---|---|---|
@@ -15,7 +15,15 @@ Status: templates uploaded, both workflows are DRAFT, nobody enrolled, nothing s
 Flow: tag, drip 14/min, skip DND / invalid / hard-bounced, split 33/33/34, email. Mon-Fri 08:00-17:00 contact time.
 
 Checks: body text equals the source PDF; every PDF link is present; stored HTML equals the files in
-`dm/2026-12-xmas02` and `afm/2026-12-xmas02` (GHL adds its own Outlook font tags to AFM). Outlook rendering not tested.
+`dm/2026-12-xmas02` and `afm/2026-12-xmas02` (GHL adds its own Outlook font tags to AFM). Outlook: six tests reached the inbox and look right.
+
+## Greeting fix, 28 Dec
+
+`{{#if contact.first_name}}` left "Hi ," for contacts without a first name. The three AFM templates now use
+`Hi {{default contact.first_name "there"}},`. Rendered tests: "Hi there," in A, B and C without a name.
+The same syntax gave "Hi Serhii," with a name in a separate technical test.
+DM Email 2 has no name greeting. Paused CR Email 02 groups 2-4 still have the old greeting: their stored HTML
+carries GHL tracking links, so an edit has to be tested on one group first. CR has 113 mailable contacts without a name.
 
 ## Email 1, state on 28 Dec
 
