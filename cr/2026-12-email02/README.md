@@ -19,3 +19,8 @@ Order = order in which contacts got Email 01. Audiences frozen at scheduling and
 
 Groups 1 and 4 split on `engaged_last_30_days` as of 23 Dec, so about 1,200 contacts from the 16-17 Dec send are now in group 4.
 If the new sender domain is ready before 29 Dec, pause groups 3 and 4 and reschedule them with the new sender.
+
+## 28 Dec 2026: campaigns replaced by a workflow
+
+Groups 2-4 stay paused (user: workflows only). Workflow `0993b8db-5c5c-4a82-8d48-4047f80b1502`; see
+`research/2026-12-xmas-audit/EMAIL-02.md`. Greeting is now `Hi {{default contact.first_name "there"}},`.

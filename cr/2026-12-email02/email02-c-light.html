@@ -48,7 +48,7 @@ u + #body a{color:inherit;text-decoration:none;}
 <p style="margin:14px 0 0;color:#9fbcae;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;line-height:19px;font-weight:400;mso-line-height-rule:exactly;text-align:center;">&#10003; Free &nbsp;&nbsp; &#10003; No obligation &nbsp;&nbsp; &#10003; No salespeople</p>
 </div></td></tr>
 <tr><td bgcolor="#ffffff" class="g" style="background-color:#ffffff;padding:36px 40px 8px;"><div style="color:#1f2d27;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:27px;font-weight:400;mso-line-height-rule:exactly;">
-<p style="margin:0 0 16px;">Hi{{#if contact.first_name}} <span style="text-transform:capitalize;">{{contact.first_name}}</span>{{/if}},</p>
+<p style="margin:0 0 16px;">Hi <span style="text-transform:capitalize;">{{default contact.first_name "there"}}</span>,</p>
 <p style="margin:0 0 16px;">It&rsquo;s 7 pm. Your battery app says 80%. The street lights go out.</p>
 <p style="margin:0 0 16px;">Your freezer could switch off too. Having solar panels and a charged battery doesn&rsquo;t guarantee backup power.</p>
 

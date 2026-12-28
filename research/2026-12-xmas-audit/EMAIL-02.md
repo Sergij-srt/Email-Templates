@@ -22,8 +22,18 @@ Checks: body text equals the source PDF; every PDF link is present; stored HTML 
 `{{#if contact.first_name}}` left "Hi ," for contacts without a first name. The three AFM templates now use
 `Hi {{default contact.first_name "there"}},`. Rendered tests: "Hi there," in A, B and C without a name.
 The same syntax gave "Hi Serhii," with a name in a separate technical test.
-DM Email 2 has no name greeting. Paused CR Email 02 groups 2-4 still have the old greeting: their stored HTML
-carries GHL tracking links, so an edit has to be tested on one group first. CR has 113 mailable contacts without a name.
+DM Email 2 has no name greeting. The CR Email 02 template `6b2babf6ac96b5bea7b41b0e` got the same fix.
+The paused CR campaigns still hold the old greeting.
+
+## Sending rule from the user, 28 Dec: workflows only, no campaigns
+
+- The API adds contacts to a workflow one by one, so the user adds them in bulk in the GHL interface.
+- DM: tag `camp dm xmas #1 dec 2026`, without tag `invalid email/bounced` (13,432 of 15,795; the workflow does not skip that tag).
+- AFM: tag `camp xmas #1 dec 2026` (16,621).
+- CR: workflow `0993b8db-5c5c-4a82-8d48-4047f80b1502`, layout C, 15/min, tag `camp #2 jan 2027`. First audience is
+  old group 2: tag `camp:cr-hist02:wave2`, without tag `camp:cr-hist03` (10,685 sendable).
+- CR campaign group 2 `6b2bd2d55e614edb50ade6d4` was resumed and paused again within minutes; no messages found.
+  Do not resume CR campaign groups 2-4: the same people go through the workflow.
 
 ## Email 1, state on 28 Dec
 
