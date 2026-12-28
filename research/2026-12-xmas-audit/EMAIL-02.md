@@ -30,10 +30,13 @@ The paused CR campaigns still hold the old greeting.
 - The API adds contacts to a workflow one by one, so the user adds them in bulk in the GHL interface.
 - DM: tag `camp dm xmas #1 dec 2026`, without tag `invalid email/bounced` (13,432 of 15,795; the workflow does not skip that tag).
 - AFM: tag `camp xmas #1 dec 2026` (16,621).
-- CR: workflow `0993b8db-5c5c-4a82-8d48-4047f80b1502`, layout C, 15/min, tag `camp #2 jan 2027`. First audience is
-  old group 2: tag `camp:cr-hist02:wave2`, without tag `camp:cr-hist03` (10,685 sendable).
-- CR campaign group 2 `6b2bd2d55e614edb50ade6d4` was resumed and paused again within minutes; no messages found.
-  Do not resume CR campaign groups 2-4: the same people go through the workflow.
+- CR: workflow `0993b8db-5c5c-4a82-8d48-4047f80b1502`, layout C, 15/min, tag `camp #2 jan 2027`.
+  Start with old group 3 (no Email 02 sent yet, 12,801): tag `camp #1 for all dec 2026`, without tags
+  `camp:cr-hist02:filtered-out` and `camp:cr-hist03`.
+- CR old group 2: 2,181 contacts already got Email 02 on 24 Dec before the pause (campaign stats). They carry no tag,
+  so do not add this group to the workflow until they are identified. Group 1 (5,818) also got Email 02.
+- CR campaign group 2 was resumed on 28 Dec and paused again within minutes; no contact messages found.
+  Do not resume CR campaign groups 2-4: they would overlap with the workflow.
 
 ## Email 1, state on 28 Dec
 
