@@ -71,3 +71,18 @@ New step ids keep the test statistics apart from the 28 Dec sends:
 
 Read the result with `get-campaign-stats` (`workflow-campaigns`, `subSourceId` = step id) about a day after the last send.
 Differences under 2-3 points are noise. B against C is the clean pair (same layout); A also has a different design.
+
+## CR Email 02: subject test for the remaining contacts, prepared 29 Dec 2026
+
+- 29 Dec: the user added 5,626 contacts of old group 3 to workflow `0993b8db-5c5c-4a82-8d48-4047f80b1502` (one subject). Left alone.
+- New workflow `558b963f-fd46-4f8b-b4a7-09342c69413c`, "CRS Email 02 of 06 — Backup power — Subject test A/B/C (30 Dec 2026)":
+  published, no triggers, 15/min, Mon-Fri 08:00-17:00 London. For the remaining 7,202 contacts.
+- Audience filter: tag `camp #1 for all dec 2026`, without `camp #2 jan 2027`, `camp:cr-hist03`, `camp:cr-hist02:filtered-out`.
+- First step blocks anyone with one of those three excluded tags (gets `camp:crs-e02:duplicate-blocked`, no email).
+- One template, `6b2babf6ac96b5bea7b41b0e`, in all branches; only subject and preheader differ. H1 and body unchanged.
+
+| Branch | Subject | Preheader | Step id |
+|---|---|---|---|
+| A (control) | Would your freezer stay on in a power cut? | Even a fully charged battery can leave your kitchen without power. | `a1c0c2d4-1230-4a01-8a01-0c0e20261230` |
+| B | It’s 7 pm. Your battery app says 80%. | The street lights go out. Your freezer could switch off too. | `b2c0c2d4-1230-4b02-8b02-0c0e20261230` |
+| C | Which 3 things would you keep on in a power cut? | Tell us yours. We’ll explain what it would take to power them. | `c3c0c2d4-1230-4c03-8c03-0c0e20261230` |
