@@ -46,3 +46,28 @@ The paused CR campaigns still hold the old greeting.
 - Not reached by Email 1: DM 12,284 contacts mailed in December without an open in 60 days, plus up to 21,164
   older or never mailed; AFM about 6,900 mailed in Nov/Dec, plus 28,653 cold unverified.
 - Use one tagged workflow per email from now on, not a campaign beside a workflow.
+
+## Subject and preheader test, live since 29 Dec 2026 (AFM 10:47 UTC, DM 10:51 UTC)
+
+Before this, DM used one subject in all three branches, and AFM repeated subject A on the plain letter C.
+The user had already replaced the DM plain letter with a second copy of layout B. Plain letters register far fewer opens
+with the same subject (AFM C 15.1% against A 25.0%), so branch C now uses layout B in both accounts.
+Body text and H1 are unchanged. The old preheader stays in the template HTML; the step preheader ends with
+40 invisible spacers so the old text is pushed out of the inbox preview.
+
+| Branch | Subject | Preheader | Template |
+|---|---|---|---|
+| DM A (control) | Who would you ask if you knew they’d say yes? | Three conversations I’ll remember from 2026, and one I hope you’ll have in 2027. | `6b321b4c5e2c46045f3b25aa` |
+| DM B | “They’d never have the time” | Did you catch yourself thinking that about someone you’d love to work with in 2027? | `6b321b4d586ed1668f78b9af` |
+| DM C | My conversation with Mo Gawdat about happiness | Plus Sir Martin Sorrell on advertising and Sir Richard Harpin on building a business. | `6b321b4d586ed1668f78b9af` |
+| AFM A (control) | 300 metres in 42 minutes. A personal best. | Where global brands plan to spend in 2027 and why the sequel matters. | `6b321b4f586ed1668f78b9c2` |
+| AFM B | What if your Christmas ad had a second episode? | Same characters, same red trainers. How one advert becomes a short series. | `6b321b5036f234cb740286d6` |
+| AFM C | Only 37% expect bigger media budgets in 2027 | Yet 88% plan to spend more on creators and influencers. Where AI video fits in. | `6b321b5036f234cb740286d6` |
+
+New step ids keep the test statistics apart from the 28 Dec sends:
+
+- DM: `a1d0c2d4-1229-4a01-8a01-0d0d20261229`, `b2d0c2d4-1229-4b02-8b02-0d0d20261229`, `c3d0c2d4-1229-4c03-8c03-0d0d20261229`
+- AFM: `a1f0c2d4-1229-4a01-8a01-0afd20261229`, `b2f0c2d4-1229-4b02-8b02-0afd20261229`, `c3f0c2d4-1229-4c03-8c03-0afd20261229`
+
+Read the result with `get-campaign-stats` (`workflow-campaigns`, `subSourceId` = step id) about a day after the last send.
+Differences under 2-3 points are noise. B against C is the clean pair (same layout); A also has a different design.
