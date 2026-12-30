@@ -97,7 +97,7 @@ Result of the 29 Dec subject test (read 30 Dec 01:00 UTC):
 | AFM opens / clicks / sent | 20.8% / 11 / 1,783 | 18.2% / 14 / 1,722 | 18.0% / 14 / 1,802 |
 
 Cause of the low click rate on a phone (390 px): the first content link in DM sat 609 px down and there was no button;
-in AFM the first own link after the logo was at about 1,500 px. New layouts keep the body text word for word and add links and button labels only.
+in AFM the first link after the logo was at about 1,000 px and the only button at 1,538-1,637 px. New layouts keep the body text word for word and add links and button labels only.
 
 | | Subject (both branches) | Control 30% | New layout 70% |
 |---|---|---|---|
