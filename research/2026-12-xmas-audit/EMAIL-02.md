@@ -86,3 +86,26 @@ Differences under 2-3 points are noise. B against C is the clean pair (same layo
 | A (control) | Would your freezer stay on in a power cut? | Even a fully charged battery can leave your kitchen without power. | `a1c0c2d4-1230-4a01-8a01-0c0e20261230` |
 | B | It’s 7 pm. Your battery app says 80%. | The street lights go out. Your freezer could switch off too. | `b2c0c2d4-1230-4b02-8b02-0c0e20261230` |
 | C | Which 3 things would you keep on in a power cut? | Tell us yours. We’ll explain what it would take to power them. | `c3c0c2d4-1230-4c03-8c03-0c0e20261230` |
+
+## Click-rate layouts, live since 30 Dec 2026 01:10 UTC
+
+Result of the 29 Dec subject test (read 30 Dec 01:00 UTC):
+
+| | A | B | C |
+|---|---|---|---|
+| DM opens / clicks / sent | 66.3% / 25 / 1,931 | 64.1% / 20 / 2,016 | 67.0% / 39 / 1,997 |
+| AFM opens / clicks / sent | 20.8% / 11 / 1,783 | 18.2% / 14 / 1,722 | 18.0% / 14 / 1,802 |
+
+Cause of the low click rate on a phone (390 px): the first content link in DM sat 609 px down and there was no button;
+in AFM the first own link after the logo was at about 1,500 px. New layouts keep the body text word for word and add links and button labels only.
+
+| | Subject (both branches) | Control 30% | New layout 70% |
+|---|---|---|---|
+| DM | My conversation with Mo Gawdat about happiness | `d4d0c2d4-1230-4d04-8d04-0d0d20261230`, template `6b321b4d586ed1668f78b9af` | `e5d0c2d4-1230-4e05-8e05-0d0d20261230`, template `6b3458d7bd76fb2af66f0fbc` |
+| AFM | 300 metres in 42 minutes. A personal best. | `d4f0c2d4-1230-4d04-8d04-0afd20261230`, template `6b321b4f586ed1668f78b9c2` | `e5f0c2d4-1230-4e05-8e05-0afd20261230`, template `6b345909014422170bfd97b9` |
+
+- The 29 Dec branches stay in the split at 0% so contacts already waiting on those steps still get their email.
+- DM image is the YouTube cover of the video, loaded from i.ytimg.com. AFM player is HTML only.
+- CR workflow `558b963f-fd46-4f8b-b4a7-09342c69413c`: subject test kept, all branches now use template `6b3459455304646bdbd3e4e5`
+  (option boxes and "Tell us the three things" open the form).
+- Sources: `dm/2026-12-xmas02/build_ctr.py`, `afm/2026-12-xmas02/build_ctr.py`, `cr/2026-12-email02/build_ctr.py`.
