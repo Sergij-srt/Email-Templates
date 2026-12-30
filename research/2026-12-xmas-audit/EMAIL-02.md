@@ -108,4 +108,9 @@ in AFM the first link after the logo was at about 1,000 px and the only button a
 - DM image is the YouTube cover of the video, loaded from i.ytimg.com. AFM player is HTML only.
 - CR workflow `558b963f-fd46-4f8b-b4a7-09342c69413c`: subject test kept, all branches now use template `6b3459455304646bdbd3e4e5`
   (option boxes and "Tell us the three things" open the form).
+- CR started 30 Dec 08:58 UTC: 773 contacts (opened after 30 Sep, no Email 2 yet) entered through the trigger "Start tag added"
+  on tag `start:crs-e02-abc`. Do not reuse that tag: adding it to a contact enrols the contact in the workflow.
+- Until 09:05 UTC the box links and "Tell us the three things" in CR were not tracked by GHL (new `utm_content` values were left
+  as direct links), so clicks on them in roughly the first 90 emails are missing from the statistics. They now use the
+  addresses of `c_hero_button` and `c_inline`, which GHL tracks. For future changes: check one delivered email for `email-tracking` links.
 - Sources: `dm/2026-12-xmas02/build_ctr.py`, `afm/2026-12-xmas02/build_ctr.py`, `cr/2026-12-email02/build_ctr.py`.
