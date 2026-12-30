@@ -52,8 +52,8 @@ The paused CR campaigns still hold the old greeting.
 Before this, DM used one subject in all three branches, and AFM repeated subject A on the plain letter C.
 The user had already replaced the DM plain letter with a second copy of layout B. Plain letters register far fewer opens
 with the same subject (AFM C 15.1% against A 25.0%), so branch C now uses layout B in both accounts.
-Body text and H1 are unchanged. The old preheader stays in the template HTML; the step preheader ends with
-40 invisible spacers so the old text is pushed out of the inbox preview.
+Body text and H1 are unchanged. The step preheader ends with 40 invisible spacers. On 29 Dec the old preheader was
+still in the template HTML as well; it was removed from the five live templates on 30 Dec (see the last section).
 
 | Branch | Subject | Preheader | Template |
 |---|---|---|---|
@@ -105,7 +105,7 @@ in AFM the first link after the logo was at about 1,000 px and the only button a
 | AFM | 300 metres in 42 minutes. A personal best. | `d4f0c2d4-1230-4d04-8d04-0afd20261230`, template `6b321b4f586ed1668f78b9c2` | `e5f0c2d4-1230-4e05-8e05-0afd20261230`, template `6b345909014422170bfd97b9` |
 
 - The 29 Dec branches stay in the split at 0% so contacts already waiting on those steps still get their email.
-- DM image is the YouTube cover of the video, loaded from i.ytimg.com. AFM player is HTML only.
+- At launch the DM image was loaded from i.ytimg.com and the AFM player was HTML only. Both changed on 30 Dec, see below.
 - CR workflow `558b963f-fd46-4f8b-b4a7-09342c69413c`: subject test kept, all branches now use template `6b3459455304646bdbd3e4e5`
   (option boxes and "Tell us the three things" open the form).
 - CR started 30 Dec 08:58 UTC: 773 contacts (opened after 30 Sep, no Email 2 yet) entered through the trigger "Start tag added"
@@ -114,3 +114,33 @@ in AFM the first link after the logo was at about 1,000 px and the only button a
   as direct links), so clicks on them in roughly the first 90 emails are missing from the statistics. They now use the
   addresses of `c_hero_button` and `c_inline`, which GHL tracks. For future changes: check one delivered email for `email-tracking` links.
 - Sources: `dm/2026-12-xmas02/build_ctr.py`, `afm/2026-12-xmas02/build_ctr.py`, `cr/2026-12-email02/build_ctr.py`.
+
+## Images and technical pass, live since 30 Dec 2026, 11:52-12:01 UTC
+
+Copy, links and `utm_content` are unchanged. Workflows were not touched, only the templates.
+
+- DM video: cover moved from i.ytimg.com to the GHL file server (11:52 UTC).
+- AFM player: two images from the showreel on afmcreatorstudio.com. A leaping man with a play button on top, and one character
+  in three scenes after "...even that shade of red consistent". Both link to addresses GHL already tracks.
+  Frames with third-party brand marks were left out. The 30% control has no images, so it shows whether images change opens.
+- All five templates, `tools/harden_email.py`: template's own hidden preheader removed (the workflow step adds one, so every email
+  had two), Google Fonts link removed, Outlook padding for buttons, image heights, Office and colour-scheme metadata.
+- `build_ctr.py` writes the files without this pass. Run `python3 tools/harden_email.py <file>` after every rebuild.
+- GHL adds its own Outlook font wrappers to a template on save unless it contains the comment `outlook-fixes-applied`,
+  so stored AFM and CR HTML differs from the files here by those wrappers only.
+- A template sent outside a workflow step with a preheader now has no preheader.
+
+| Template | Uploaded (UTC) | Baseline just before (sent / opened / clicked) |
+|---|---|---|
+| AFM player `6b345909014422170bfd97b9` | 11:57:50 | 2,256 / 470 (20.91%) / 39 (1.73%) |
+| AFM control `6b321b4f586ed1668f78b9c2` | 12:01:06 | 981 / 211 (21.51%) / 10 (1.02%) |
+| DM video `6b3458d7bd76fb2af66f0fbc` | 11:52:42 cover, 11:59:36 rest | 2,297 / 309 (13.46%) / 52 (2.27%) |
+| DM control `6b321b4d586ed1668f78b9af` | 12:00:25 | 913 / 165 (18.07%) / 21 (2.30%) |
+| CR `6b3459455304646bdbd3e4e5` | 11:58:39 | 11:47: 1,391 sent, A 82/462, B 74/423, C 80/506 opened |
+
+Checked: Chromium at 700 and 375 px, without media queries and with images off (no sideways scroll); one delivered email per
+template. Not checked: real Outlook, Gmail app, Apple Mail, dark mode.
+
+Authentication: SPF, DKIM and DMARC records exist for all three sending subdomains. AFM mails in Gmail pass SPF and DKIM
+and carry one-click unsubscribe. Open gap: CR sends from certifiedflippa.com while the brand is certifiedrenewables.com
+(waits for DNS of `send.certifiedrenewables.com`).

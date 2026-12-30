@@ -8,7 +8,7 @@ def pill(u, s, size=15, pad="11px 20px", m="14px 0 0"):
     return (f'<table role="presentation" border="0" cellspacing="0" cellpadding="0" style="margin:{m};"><tr><td bgcolor="#D52B1E" style="background-color:#D52B1E;border-radius:8px;">'
             f'<a href="{u}" target="_blank" style="display:inline-block;padding:{pad};color:#ffffff;{F}font-size:{size}px;line-height:20px;font-weight:700;text-decoration:none;">{s}</a></td></tr></table>')
 def hero(img):
-    pic = f'<a href="{MO}" target="_blank" style="text-decoration:none;"><img src="https://i.ytimg.com/vi/l1j9KPwZibo/maxresdefault.jpg" width="520" alt="Danilo McGarry and Mo Gawdat: Happiness and the future of humanity" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:10px 10px 0 0;"></a>' if img else ""
+    pic = f'<a href="{MO}" target="_blank" style="text-decoration:none;"><img src="https://files.leadconnectorhq.com/file/6b34f04bc2705b5540b71d41/dm-mo-gawdat-cover-1040.jpg" width="520" alt="Danilo McGarry and Mo Gawdat: Happiness and the future of humanity" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:10px 10px 0 0;"></a>' if img else ""
     r = "0 0 10px 10px" if img else "10px"
     return (f'<table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin:0 0 26px;">{"<tr><td>" + pic + "</td></tr>" if img else ""}'
             f'<tr><td align="center" bgcolor="#D52B1E" style="background-color:#D52B1E;border-radius:{r};"><a href="{MO}" target="_blank" style="display:block;padding:17px 14px;color:#ffffff;{F}font-size:17px;line-height:22px;font-weight:700;text-decoration:none;">Watch my conversation with Mo Gawdat&nbsp;&rarr;</a></td></tr></table>')
