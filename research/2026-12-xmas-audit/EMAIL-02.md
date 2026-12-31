@@ -172,4 +172,29 @@ and carry one-click unsubscribe. Open gap: CR sends from certifiedflippa.com whi
   about 10,200 more valid November contacts have not opened since May; part of them have Email DND.
 - DM, colder contacts (approved by the owner), 12:36-12:43 UTC: 7,591 of them are usable (they also got
   `camp #3 for all nov 2026`, no Email DND, not a role address). Started the 2,673 with the most recent opens
-  (10-30 April 2026). 4,918 are left; next part planned for 4 Jan if bounces stay under 2% and complaints under 0.1%.
+  (10-30 April 2026). 4,918 were not started.
+
+### DM Email 2 paused, 31 Dec, about 13:10 UTC
+
+- Cold contacts pulled the rate down: between 12:34 and the pause, 409 emails brought 2 opens. Workflow `c45b3cd6` is a
+  draft now; 2,244 cold contacts are parked in it. Publishing it again resumes them, so do that only on the owner's word.
+- Totals at the pause: video cover 6,445 sent, 11.42% opens, 1.93% clicks; lighter layout 2,756 sent, 13.70%, 2.11%.
+- AFM finished: 11,698 sent, 14.23% (images) and 13.43% (no images); the difference is noise.
+
+## Email 3, prepared 31 Dec 2026, nothing sent
+
+| | DM | AFM |
+|---|---|---|
+| Source | `dm/2027-01-xmas03` | `afm/2027-01-xmas03` |
+| Template | `6b366520c95b40a33869addd` | `6b36654026afcecb5d3ddc58` |
+| Workflow (DRAFT) | `e5ab8233-7460-440d-a984-d96d51da4adc` | `6c46aa56-0e45-4385-89ff-ea399070b698` |
+| Start tag | `start:dm-xmas03` | `start:afm-xmas03` |
+| Tag when sent | `camp dm xmas #3 jan 2027` | `camp xmas #3 jan 2027` |
+| Subject A | What would you love to show me next Christmas? | Your next video brief is in the comments |
+| Subject B | Did you ever get round to that idea? | Those red trainers don’t exist |
+| Subject C | My dream for 2027 | 80% of major brands used AI to create content |
+
+- First wave: got Email 2 and last opened on 30-31 Dec, when Microsoft scanners registered few opens. DM 888 clean contacts,
+  AFM 1,678 (before removing Email DND). Wider waves only if this one does well.
+- Body text equals the PDFs. Added words: the DM buttons "Reply and tell me" (opens a reply) and "Watch my AI tour of China".
+- The DM playlist link from the PDF works. Build with `build.py`, then `tools/harden_email.py`.
