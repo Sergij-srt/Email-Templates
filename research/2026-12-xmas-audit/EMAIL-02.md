@@ -144,3 +144,16 @@ template. Not checked: real Outlook, Gmail app, Apple Mail, dark mode.
 Authentication: SPF, DKIM and DMARC records exist for all three sending subdomains. AFM mails in Gmail pass SPF and DKIM
 and carry one-click unsubscribe. Open gap: CR sends from certifiedflippa.com while the brand is certifiedrenewables.com
 (waits for DNS of `send.certifiedrenewables.com`).
+
+## 31 Dec 2026, batches started 10:09 UTC
+
+- DM: queue from 30 Dec finished. No clean warm audience left for Email 2: in two samples of 100 recent openers
+  without Email 2, 92 and 78 had Email DND; the rest was mostly invalid.
+- AFM: queue from 30 Dec finished by 09:51 UTC. Workflow `060e2448` now has a trigger, tag `start:afm-xmas02`
+  (added with an empty queue; emails and split unchanged). Started 366 contacts: got Email 1, not Email 2,
+  opened something since 30 Sep, no Email DND, valid, not hard-bounced.
+- CR: started 165 `.uk` contacts from old group 3 with tag `start:crs-e02-abc`. 75 tagged `risky` left out,
+  9 more left out as invalid address or not a real `.uk` domain.
+- Not started, no opens since 30 Sep: AFM about 2,320 (tag `camp xmas #1 dec 2026`, without `camp xmas #2 dec 2026`),
+  CR about 6,260 (old group 3, mostly not UK).
+- The CR workflow does not skip addresses GHL marks invalid: filter `Valid email = true` before adding.
