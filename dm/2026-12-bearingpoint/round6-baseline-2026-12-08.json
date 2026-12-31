@@ -1,0 +1,7 @@
+{
+  "note": "Round 6 went live 2026-12-08 ~09:20 UTC: A3 40% / A4 40% / P plain 20%. Round-6 result = current stats minus this baseline. P is a new step (b847d58f-202b-5bfb-9c96-26af1e25c66b, template 6b17cb181e293067347e2be9).",
+  "A3_386f261f": {"delivered":3976,"opened":2249,"clicked":60},
+  "A4_383a8c35": {"delivered":1108,"opened":500,"clicked":16},
+  "P_b847d58f":  {"delivered":0,"opened":0,"clicked":0},
+  "today_before_round6": {"A3":"2 clicks / 231 delivered since 08:30 (0.87%)","A4":"16 / 1108 (1.44%)","note":"A3's 1.51% in the GHL UI is lifetime (since 7 Dec), not today"}
+}

@@ -1,0 +1,14 @@
+{
+  "note": "Cumulative GHL workflow-campaign stats at 2026-12-10 ~13:10 UTC.",
+  "DM_main_677d0ff4": {"sent": 32508, "delivered": 32274, "opened": 12336, "clicked": 335, "unsub": 10, "complained": 0, "bounceRate": 0.69, "replied": 9,
+    "A3G_386f261f": {"sent": 11908, "delivered": 11825, "opened": 3944, "clicked": 136, "delta_since_0910": {"delivered": 1334, "opened": 306, "clicked": 26}},
+    "A6_383a8c35": {"sent": 7451, "delivered": 7392, "opened": 1792, "clicked": 53, "delta_since_0910": {"delivered": 929, "opened": 207, "clicked": 16}},
+    "log": {"added": 35730, "drip_resume": 32578, "finished": 33977}},
+  "DM_followup_3ca7f56e": {"sent": 1484, "delivered": 1482, "opened": 1441, "clicked": 36, "unsub": 17, "complained": 0, "bounceRate": 0.13, "log": {"added": 2800, "drip_resume": 1484}},
+  "DM_eng_clicked_guide_contacts": 65,
+  "CR_wave1_3350b385": {"sent": 19479, "delivered": 19301, "opened": 3681, "clicked": 144, "unsub": 18, "complained": 2, "bounceRate": 0.82, "replied": 7},
+  "CR_wave2_f36972c8": {"sent": 10631, "delivered": 10514, "opened": 1510, "clicked": 109, "unsub": 0, "complained": 0, "bounceRate": 1.11, "replied": 9},
+  "CR_hist03_94eaeeca": {"sent": 456, "delivered": 454, "opened": 49, "clicked": 0, "bounceRate": 0.44, "tagged_go": 820, "not_enrolled": 356},
+  "AFM_dec1_rerun2_e98d9b1b": {"sent": 18151, "delivered": 18103, "opened": 14728, "clicked": 6751, "unsub": 6, "complained": 0, "bounceRate": 0.26, "replied": 6, "log": {"added": 18419, "drip_resume": 18419},
+    "caveat": "opens/clicks inflated by corporate link scanners"}
+}

@@ -1,0 +1,7 @@
+{
+  "note": "Per-step GHL stats of workflow 677d0ff4 at 2026-12-07 ~09:40 UTC, just before A and C were replaced with the premium A3/C3 designs. Round-3 result = current stats minus this baseline. Round 2 so far (this minus round1 baseline): A2 +223 sent/+2 clicks, B2 +210/+1, C2 +239/+3, D +210/+0.",
+  "A_386f261f": {"sent":1883,"delivered":1873,"opened":972,"clicked":23,"unsubscribed":1,"complained":0,"permanentFail":8,"replied":1},
+  "B_4c520108": {"sent":1881,"delivered":1869,"opened":963,"clicked":14,"unsubscribed":0,"complained":0,"permanentFail":9,"replied":2},
+  "C_8a7a9456": {"sent":1927,"delivered":1907,"opened":967,"clicked":23,"unsubscribed":0,"complained":0,"permanentFail":16,"replied":2},
+  "D_109bcd2a": {"sent":1856,"delivered":1840,"opened":929,"clicked":28,"unsubscribed":0,"complained":0,"permanentFail":15,"replied":1}
+}
