@@ -170,3 +170,6 @@ and carry one-click unsubscribe. Open gap: CR sends from certifiedflippa.com whi
   Started 1,128 contacts from the November list (`camp #1 for all nov 2026`): valid, no Email DND, not bounced,
   not `risky`, opened something since 1 May 2026. This corrects the note above that DM had no audience left:
   about 10,200 more valid November contacts have not opened since May; part of them have Email DND.
+- DM, colder contacts (approved by the owner), 12:36-12:43 UTC: 7,591 of them are usable (they also got
+  `camp #3 for all nov 2026`, no Email DND, not a role address). Started the 2,673 with the most recent opens
+  (10-30 April 2026). 4,918 are left; next part planned for 4 Jan if bounces stay under 2% and complaints under 0.1%.
