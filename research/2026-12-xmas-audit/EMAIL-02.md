@@ -158,7 +158,7 @@ and carry one-click unsubscribe. Open gap: CR sends from certifiedflippa.com whi
   CR about 6,260 (old group 3, mostly not UK).
 - The CR workflow does not skip addresses GHL marks invalid: filter `Valid email = true` before adding.
 
-### New Year version and wider send, 31 Dec, 10:13-10:35 UTC
+### New Year version and wider send, 31 Dec, from 10:13 UTC
 
 - All five live templates now carry a "Happy New Year 2027" strip (`tools/new_year.py`): plain HTML and CSS, no new
   images or links, body text unchanged. After any template rebuild run `harden_email.py`, then `new_year.py`.
@@ -167,6 +167,6 @@ and carry one-click unsubscribe. Open gap: CR sends from certifiedflippa.com whi
 - CR: started 434 contacts from old group 3 that are valid, not `risky` and opened something since 1 May 2026,
   tag `start:crs-e02-abc`. About 5,700 are left: `risky` or no opens since May, mostly not UK.
 - DM: workflow `c45b3cd6` now has a trigger, tag `start:dm-xmas02` (emails and 30/70 split unchanged).
-  Started 1,022 contacts from the November list (`camp #1 for all nov 2026`): valid, no Email DND, not bounced,
+  Started 1,128 contacts from the November list (`camp #1 for all nov 2026`): valid, no Email DND, not bounced,
   not `risky`, opened something since 1 May 2026. This corrects the note above that DM had no audience left:
   about 10,200 more valid November contacts have not opened since May; part of them have Email DND.
